@@ -25,3 +25,4 @@ export { grid as monsterGrid } from './cli/ui.js';
 export { buildServer } from './mcp/server.js';
 export { startDesk, deskHandler } from './desk/server.js';
 export type * from './core/types.js';
+export { checkModel, adoptModel, loadCheck, listChecks, checkVerdict, resolveTarget, guessProvider, upgradeMarkdown, headline, newModels, vendorModels, STATUS_WORDS, type ModelUpgradeReport, type UpgradeSkill, type UpgradeStatus, type VersionTry, type CheckOptions } from './core/models.js';

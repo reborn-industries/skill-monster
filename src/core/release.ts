@@ -10,6 +10,7 @@ import { runTests, type GradeContext } from './guard.js';
 import { gradeAnswers } from './external.js';
 import { sha256, signRecord, verifyRecord } from './sign.js';
 import { openStore } from '../stores/index.js';
+import { checkVerdict } from './models.js';
 
 export interface ReleaseOptions {
   version?: string;
@@ -119,11 +120,17 @@ export function verifyRelease(ws: Workspace, name: string, version: string) {
 /**
  * Which version a given model should get: the newest signed release that passed every
  * guard test on that model. A model that fails stays on its last passing version.
+ * When the model under that name was swapped for a new one, the upgrade check decides.
  */
 export function servedVersion(ws: Workspace, name: string, model?: string): ReleaseRecord | undefined {
   const rels = listReleases(ws, name);
   if (!model) return rels[0];
   for (const r of rels) {
+    // After a model upgrade check, its verdicts for this exact model id win over older works-on checks.
+    const v = checkVerdict(ws, model, r);
+    if (v === true) return r;
+    if (v === false) continue;
+    if (v === 'untested') { if (ws.config.allow_untested) return r; continue; }
     const w = r.works_on[model];
     if (w && w.tested && w.failed.length === 0) return r;
     if ((!w || !w.tested) && ws.config.allow_untested) return r;

@@ -37,7 +37,7 @@ const { values: o, positionals: pos } = parseArgs({
     section: { type: 'string' }, old: { type: 'string' }, new: { type: 'string' }, test: { type: 'string' }, expect: { type: 'string' }, exclude: { type: 'string' },
     reason: { type: 'string' }, post: { type: 'boolean' }, format: { type: 'string' }, out: { type: 'string' }, port: { type: 'string' },
     date: { type: 'string' }, 'no-release': { type: 'boolean' }, file: { type: 'string' }, dir: { type: 'string' }, 'keys-dir': { type: 'string' }, 'emit-prompts': { type: 'string' }, 'no-git': { type: 'boolean' }, 'dry-run': { type: 'boolean' }, wiki: { type: 'string' }, names: { type: 'boolean' },
-    check: { type: 'string' }, golden: { type: 'string' }, 'test-file': { type: 'string' }, code: { type: 'boolean' }, junit: { type: 'string' }, json: { type: 'boolean' }, sarif: { type: 'string' }, allow: { type: 'string' }, 'fail-on': { type: 'string' }, help: { type: 'boolean', short: 'h' },
+    check: { type: 'string' }, golden: { type: 'string' }, 'test-file': { type: 'string' }, code: { type: 'boolean' }, junit: { type: 'string' }, json: { type: 'boolean' }, for: { type: 'string' }, provider: { type: 'string' }, depth: { type: 'string' }, 'key-env': { type: 'string' }, 'base-url': { type: 'string' }, run: { type: 'boolean' }, force: { type: 'boolean' }, sarif: { type: 'string' }, allow: { type: 'string' }, 'fail-on': { type: 'string' }, help: { type: 'boolean', short: 'h' },
   },
 });
 const str = (k: string) => (typeof o[k] === 'string' ? (o[k] as string) : undefined);
@@ -114,6 +114,15 @@ ${c.hi('Every day')}
                            --dry-run only lists the sections that differ (mirror status)
   write <skill> --section id --file f.md  Replace one section
   report [--out f.md] [--names]  Counts-only run report, safe to share outside the company (skills shown as skill 1, 2…)
+${c.hi('New models')}
+  models                   The models people use, and the last upgrade check for each
+  models check <model-id> [--for Claude] [--depth 3] [--out f.md] [--json]
+                           A vendor shipped a new model: rerun every skill's guard tests on it, one report of
+                           which skills still answer right. Failing skills stay pinned to their last passing version.
+                           (--provider/--key-env/--base-url for a model not in skill-monster.yaml; --offline: stand-in)
+  models report [<model-id>] [--for Claude] [--out f.md] [--json]  Print a saved upgrade report again
+  models adopt <model-id> --for Claude   Switch to the checked model; each skill is served at the version that passed
+  models watch [--run]     Ask your vendors which newer models exist that you haven't checked (your keys); --run checks them
 ${c.hi('Corrections')}
   correct <skill> --question "…" --wrong "…" [--rule "…"] [--role Growth]
   inbox                    Open corrections, grouped when they look like the same problem
@@ -279,6 +288,75 @@ async function main() {
       fs.writeFileSync(str('out')!, md.join('\n') + '\n');
     }
     return;
+  }
+
+  if (cmd === 'models') {
+    const M = await import('../core/models.js');
+    const sub = pos[0] ?? 'list';
+    const show = (r: import('../core/models.js').ModelUpgradeReport) => {
+      if (o.json) { console.log(JSON.stringify(r, null, 2)); return; }
+      const md = M.upgradeMarkdown(r, { org: ws.config.org });
+      if (str('out')) { fs.writeFileSync(str('out')!, md); console.log(ok(`Report written to ${str('out')}.`)); }
+      console.log(`\n${c.hi(`Model upgrade report · ${r.model}`)} ${c.dim(`${r.name}${r.replaces ? ` · now ${r.replaces}` : ''} · ${r.checked_at.slice(0, 10)}`)}\n`);
+      const word = (k: import('../core/models.js').UpgradeSkill) => k.status === 'ready' ? c.monster('✓ STILL RIGHT') : k.status === 'pinned' ? c.warn(`PINNED ${k.serves}`) : k.status === 'held' ? c.bite('✗ HELD') : c.dim(M.STATUS_WORDS[k.status].toUpperCase());
+      console.log(table(r.skills.map(k => [k.skill, k.latest ?? c.dim('–'), k.before ? (k.before.tested ? `${k.before.pass} / ${k.before.total}` : c.dim('not run')) : c.dim('–'), k.tried[0] ? `${k.tried[0].pass} / ${k.tried[0].total}` : c.dim(k.note ?? '–'), word(k), k.tried[0]?.failed.join(', ') || c.dim('–')]),
+        ['SKILL', 'LATEST', r.replaces ? `ON ${r.replaces}`.toUpperCase() : 'BEFORE', `ON ${r.model}`.toUpperCase(), 'PEOPLE GET', 'FAILING']));
+      const good = !r.summary.pinned && !r.summary.held && !r.summary.not_run;
+      const m = mascot(good ? 'full' : 'sick');
+      console.log(`\n  ${m[2]}   ${good ? ok(c.hi(M.headline(r))) : warn(c.hi(M.headline(r)))}`);
+      console.log(`  ${m[3]}   ${c.dim(r.adopted_at ? `Adopted ${r.adopted_at.slice(0, 10)}. Assistants on ${r.name} get the versions above.` : `Nothing changes until you run: skill-monster models adopt ${r.model} --for ${r.name}`)}\n`);
+    };
+    if (sub === 'list') {
+      const checks = M.listChecks(ws);
+      console.log(table(ws.config.models.map(m => {
+        const last = checks.find(x => x.name === m.name && x.model !== m.model && !x.adopted_at) ?? checks.find(x => x.name === m.name);
+        return [c.hi(m.name), `${m.provider} · ${m.model}`, last ? `${last.model} ${c.dim(last.checked_at.slice(0, 10))}: ${last.summary.ready}/${last.summary.total - last.summary.unreleased - last.summary.not_run} still right${last.adopted_at ? c.dim(' · adopted') : ''}${last.verified ? '' : c.bite(' · signature broken')}` : c.dim('no upgrade check yet')];
+      }), ['NAME', 'IN USE', 'LAST UPGRADE CHECK']));
+      console.log(c.dim('\n  New model out? skill-monster models check <model-id>'));
+      return;
+    }
+    if (sub === 'check') {
+      const id = pos[1] ?? str('model');
+      if (!id) throw new Error('Which model? skill-monster models check <model-id>, e.g. claude-opus-5-5');
+      const stop = chew(`Running every skill's guard tests on ${id}`);
+      const r = await M.checkModel(ws, id, { name: str('for'), provider: str('provider') as any, key_env: str('key-env'), base_url: str('base-url'), depth: str('depth') ? Number(str('depth')) : undefined, offline: !!o.offline, by: str('curator') });
+      stop();
+      show(r);
+      if (r.summary.held || r.summary.pinned) process.exitCode = 1;
+      return;
+    }
+    if (sub === 'report') {
+      const id = pos[1];
+      const r = M.listChecks(ws).find(x => (!id || x.model === id) && (!str('for') || x.name === str('for')));
+      if (!r) throw new Error(id ? `No upgrade check for ${id}. Run: skill-monster models check ${id}` : 'No upgrade checks yet. Run: skill-monster models check <model-id>');
+      if (!r.verified) console.log(warn('This report\'s signature does not match: it was changed after the check. It is not used for serving.'));
+      const { verified: _v, ...rest } = r;
+      show(rest);
+      return;
+    }
+    if (sub === 'adopt') {
+      const id = pos[1];
+      if (!id) throw new Error('skill-monster models adopt <model-id> --for <name>');
+      const name = str('for') ?? M.resolveTarget(ws, id, { provider: str('provider') as any }).target.name;
+      const { report, previous } = M.adoptModel(ws, name, id, { force: !!o.force });
+      console.log(ok(`${name} now means ${id}${previous ? ` (was ${previous})` : ''}. skill-monster.yaml updated.`));
+      if (report) {
+        for (const k of report.skills.filter(k => k.status === 'pinned')) console.log(warn(`${k.skill}: people on ${name} stay on ${k.serves} until ${k.latest} passes on ${id}.`));
+        for (const k of report.skills.filter(k => k.status === 'held')) console.log(bad(`${k.skill}: no version passes on ${id}, so ${name} users don't get it until it's fixed.`));
+      }
+      return;
+    }
+    if (sub === 'watch') {
+      const found = await M.newModels(ws);
+      for (const f of found) {
+        if (f.error) console.log(warn(`${f.name}: couldn't ask ${f.provider} (${f.error})`));
+        else console.log(f.unchecked.length ? warn(`${f.name} (${f.current}): ${f.unchecked.length} newer model${f.unchecked.length > 1 ? 's' : ''} not checked yet: ${f.unchecked.join(', ')}`) : ok(`${f.name} (${f.current}): nothing new to check.`));
+      }
+      if (o.run) for (const f of found) for (const id of f.unchecked) show(await M.checkModel(ws, id, { name: f.name, depth: str('depth') ? Number(str('depth')) : undefined }));
+      else if (found.some(f => f.unchecked.length)) process.exitCode = 1;
+      return;
+    }
+    throw new Error('skill-monster models [check <model-id>|report|adopt <model-id>|watch]');
   }
 
   if (cmd === 'release') {
