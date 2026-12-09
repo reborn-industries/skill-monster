@@ -19,6 +19,7 @@ The narrative must answer, without a FAQ section and without naming or attacking
 - **Every vendor builds for its own assistant. Your company uses several.** One Library covers all of them: the same skill, the same label, on Claude, ChatGPT, Copilot, Gemini and coding agents. Show this as a visual (one skill → many assistants), not a sentence.
 - **A vendor can't be the referee of its own model.** Guard tests run on every model you use, on your own keys; a model that fails stays on the last version it passed. When any vendor ships a new model, you see which skills still answer right before your people do.
 - **Your company's truth is yours.** Owners, approvals, corrections and tests live in your repo and go with you if you switch vendors. Vendors can scan for malware; only your owners know your refund window is 30 days.
+**New feature to show (Kuhuk chose it 2026-12-09): Model upgrade report.** When any vendor ships a new model, every skill's guard tests rerun on it and one report shows which skills still answer right (e.g. "Sample · New model: 12 of 14 skills pass. 2 stay on the version that passed until their owner fixes them."). Show it as one small visual, most likely in the lifecycle's Test step or the Library page, labelled Sample. It is the single clearest answer to the vendor objection.
 Weave these in (the lifecycle visual's Test step, the Library label's per-assistant row, the Library page hero/"what's in it"). Do not add a section for it; do not grow word caps.
 
 ## The story (one object, two promises)
