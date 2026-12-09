@@ -18,10 +18,15 @@
 .mob-drawer-links{display:flex;flex-direction:column;gap:4px}
 .mob-drawer-links a{display:flex;align-items:center;min-height:44px;padding:8px 12px;font-family:var(--font-mono);font-size:14px;color:var(--text);text-decoration:none;border:2px solid transparent;border-radius:var(--r-sm)}
 .mob-drawer-links a.active{font-weight:600;border-color:var(--border-strong);background:var(--bg)}
-@media (max-width:860px){
+@media (max-width:1080px){
   .web-nav-in{padding:9px 16px;gap:10px}
   .web-nav-links{gap:0}
   .web-nav-links a{padding:8px 7px;font-size:13px}
+}
+/* Six links stop fitting beside the logo and button below this width, so they fold into the menu. */
+@media (max-width:960px){
+  .web-nav-links{display:none}
+  .menu-btn{display:inline-flex}
 }
 @media (max-width:640px){
   .web-nav-in{padding:7px 12px;gap:6px}

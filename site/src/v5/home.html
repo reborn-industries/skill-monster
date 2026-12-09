@@ -81,21 +81,29 @@
         <div class="sk-head">
           <span class="px-label px-pill">New to skills?</span>
           <h2 id="skill-h2" class="sec-h2">A skill is what your AI knows about your company.</h2>
-          <p class="sec-lead">A short file of your definitions, rules and examples that your AI reads before it answers. Writing one is easy. Keeping every team on the right version is not.</p>
+          <p class="sec-lead">A short file of your definitions, rules and examples that your AI reads before it answers. Writing one is easy. Keeping every team on the right, safe version is not.</p>
           <details class="sm-more sk-more">
             <summary>Look inside a skill</summary>
-            <figure class="sk-panel sk-file">
-              <div class="sk-file-bar">
-                <span class="px-label">A skill</span>
-                <span class="sk-ver">metric-definitions</span>
+            <figure class="sk-panel sk-doc" aria-label="Sample skill file: metric definitions">
+              <div class="sk-doc-bar">
+                <span class="sk-doc-name"><svg class="ic" aria-hidden="true"><use href="#ic-file"/></svg>metric-definitions<span class="t-dim">/SKILL.md</span></span>
+                <span class="px-label px-pill sk-sample">Sample</span>
               </div>
-              <ul class="sk-file-body">
-                <li><span class="sk-k">rule</span> Running balance = settled payments minus refunds issued</li>
-                <li><span class="sk-k">rule</span> Refunds count the day they are issued</li>
-                <li class="sk-hide-sm"><span class="sk-k">rule</span> Leave out test and internal accounts</li>
-                <li><span class="sk-k">e.g.</span> October, self-serve: $404,660</li>
-              </ul>
-              <figcaption class="sk-cap">Your rules, written down once.</figcaption>
+              <div class="sk-doc-body">
+                <ul class="sk-doc-meta" aria-label="Who owns it">
+                  <li><span>Owner</span>Finance</li>
+                  <li><span>Version</span>1.9.2</li>
+                  <li><span>Tested on</span>Claude, GPT, Gemini</li>
+                </ul>
+                <p class="sk-doc-h">Rules</p>
+                <ol class="sk-doc-rules">
+                  <li>Running balance = settled payments minus refunds issued.</li>
+                  <li>A refund counts the day it is issued.</li>
+                  <li>Leave out test and internal accounts.</li>
+                </ol>
+                <p class="sk-doc-h">Example</p>
+                <p class="sk-doc-ex"><span class="sk-doc-q">October running balance, self-serve?</span><span class="sk-doc-a">$404,660</span></p>
+              </div>
             </figure>
           </details>
         </div>
@@ -123,21 +131,6 @@
   </section>
 
   <!-- 2. THIS FIXES IT, AND I CAN PICTURE HOW -->
-  <section class="web-band web-band-compact lib-home" aria-labelledby="lib-home-h2">
-    <div class="web-in lib-hero">
-      <div>
-        <span class="px-label px-pill">New · Skill Library</span>
-        <h2 id="lib-home-h2" class="sec-h2">Know every skill your AI uses. Check it before anyone installs it.</h2>
-        <p class="sec-lead">One catalogue for every assistant, a plain label on every skill, and a scan before anything reaches an assistant.</p>
-        <div class="lib-links">
-          <a class="uc-strip-exit" href="/library/">Skill Library for IT and security →</a>
-          <a class="uc-strip-exit" href="/check/">Is this skill safe? Free checker →</a>
-        </div>
-      </div>
-      {{LIB_CARD}}
-    </div>
-  </section>
-
   <section class="web-band web-band-alt" aria-labelledby="how-h2">
     <div class="web-in">
       <h2 id="how-h2" class="sec-h2">How a wrong answer gets eaten.</h2>
@@ -355,31 +348,26 @@
     </div>
   </section>
 
-  <!-- 5. IT, PRIVACY AND HR WON'T BLOCK IT -->
+  <!-- 5. IT, SECURITY, PRIVACY AND HR WON'T BLOCK IT. The Skill Library is the security half of this answer. -->
   <section class="web-band-ink" aria-labelledby="it-h2">
-    <div class="web-in">
-      <div class="it-band-top">
+    <div class="web-in it-lib">
+      <div>
         <div class="it-brand-lock">
           <svg class="m-36-g" aria-hidden="true"><use href="#m-guarding"/></svg>
-          <h2 id="it-h2" class="sec-h2">IT, privacy and HR won't block it.</h2>
+          <h2 id="it-h2" class="sec-h2">IT and security can say yes.</h2>
         </div>
-        <a class="it-link" href="/it-review/">IT review →</a>
-      </div>
-
-      <div class="it-facts-row">
-        <div class="it-fact">
-          <h3>Runs inside your company</h3>
-          <p>Your laptops, repo or server.</p>
-        </div>
-        <div class="it-fact">
-          <h3>No new AI vendor</h3>
-          <p>Uses AI tools you already approve.</p>
-        </div>
-        <div class="it-fact">
-          <h3>Nothing leaves</h3>
-          <p>No telemetry; licence checked offline.</p>
+        <ul class="it-list">
+          <li><h3>Runs inside your company</h3><p>Your laptops, repo or server. No new AI vendor.</p></li>
+          <li><h3>Nothing leaves</h3><p>No telemetry; licence checked offline.</p></li>
+          <li><h3>Every skill checked before it is used <span class="px-label it-new">New · Skill Library</span></h3><p>Nine checks and a plain label on every skill, in one catalogue for every assistant.</p></li>
+        </ul>
+        <div class="it-links">
+          <a class="it-link" href="/library/">Skill Library →</a>
+          <a class="it-link" href="/check/">Is this skill safe? Free check →</a>
+          <a class="it-link" href="/it-review/">IT review →</a>
         </div>
       </div>
+      {{LIB_CARD_SM}}
     </div>
   </section>
 
