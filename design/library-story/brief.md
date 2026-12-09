@@ -14,6 +14,13 @@ The Library shipped as a parallel feature: its own nav item, a "New · Skill Lib
 "Ok to overhaul existing parts but make sure to avoid redundancy and overly long sections that are hard to follow in a clear visual pattern."
 So: any existing section may be rewritten, merged or cut. Say each idea once across the whole site (no section repeating another's point, e.g. the loop, the label or the pilot terms told twice). Every section follows one clear visual pattern (a row of steps, a label, a short table), readable in a few seconds; no long text blocks, no stacks of cards that each need reading. Long detail goes behind an expander or onto its own page.
 
+## Second owner rule (Kuhuk, 2026-12-09): survive "why wouldn't I just wait for Codex to build this?"
+The narrative must answer, without a FAQ section and without naming or attacking any vendor, the sponsor's objection "my AI vendor (Codex, ChatGPT, Claude, Copilot) will build this soon". The answer is built into the story, so each beat carries part of it:
+- **Every vendor builds for its own assistant. Your company uses several.** One Library covers all of them: the same skill, the same label, on Claude, ChatGPT, Copilot, Gemini and coding agents. Show this as a visual (one skill → many assistants), not a sentence.
+- **A vendor can't be the referee of its own model.** Guard tests run on every model you use, on your own keys; a model that fails stays on the last version it passed. When any vendor ships a new model, you see which skills still answer right before your people do.
+- **Your company's truth is yours.** Owners, approvals, corrections and tests live in your repo and go with you if you switch vendors. Vendors can scan for malware; only your owners know your refund window is 30 days.
+Weave these in (the lifecycle visual's Test step, the Library label's per-assistant row, the Library page hero/"what's in it"). Do not add a section for it; do not grow word caps.
+
 ## The story (one object, two promises)
 Every skill your AI uses lives in **one Skill Library**. A skill gets in from a ready-made starter (use cases), from your own team, or from a vendor or the internet. Getting in, it is **checked** (nine safety checks, plain label, owner and IT approve). Once in, it **stays right**: anyone flags a wrong answer, the owner approves, it's tested on every model, everyone gets the fix. The Library label shows both promises: safe (checks) and right (guard tests passing on every model, owner, version).
 
@@ -42,5 +49,6 @@ Brand, voice, palette, fonts, mascot, mobile/dark rules, hard fails from earlier
 5. **Navigation**: nav order follows the story; no orphan pages; starters and Library cross-link.
 6. **Visual craft and brand**: not vibe-coded; the lifecycle visual is clear at 1440 and 390.
 7. **Mobile (390) and dark**: no sideways scroll, no text under 12 px.
+9. **Vendor objection**: after skimming home, an exec could answer "why not wait for our AI vendor to build this?" in one sentence (works across every assistant, tests each model, keeps your truth portable), with no FAQ and no vendor bashing.
 8. **No redundancy, easy to follow**: each idea appears once; every section has one clear visual pattern and reads in a few seconds.
 Exit: every score ≥ 4, zero hard fails. Max 4 rounds.
