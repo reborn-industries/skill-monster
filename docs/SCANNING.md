@@ -62,7 +62,7 @@ pilot:
 
 ## The rules
 
-The rules are plain regular expressions in [src/core/scan-rules.json](../src/core/scan-rules.json), so a security team can read every one. Suggestions and false positives are welcome as issues.
+The rules are plain regular expressions in [src/core/scan-rules.json](../src/core/scan-rules.json), so a security team can read every one. The same file drives the free checker at [skillmonster.ai/check/](https://skillmonster.ai/check/), which runs in your browser. Suggestions and false positives are welcome as issues.
 
 | Rule | Check | Result | Looks for |
 |---|---|---|---|
