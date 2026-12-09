@@ -9,6 +9,7 @@ import { approve, clusters, decline, getCorrection, listCorrections, saveCorrect
 import { checkSkill } from '../core/checkup.js';
 import { buildDigest } from '../core/digest.js';
 import { openStore } from '../stores/index.js';
+import type { DeskExtension } from '../core/extension.js';
 
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
@@ -22,7 +23,7 @@ function uiDir() {
  * The Desk: the curator's home. A small web app served from this machine (rung 0) or a
  * company server behind company sign-in (rung 2). It reads and writes the workspace only.
  */
-export function deskHandler(ws: Workspace, opts: { user?: (req: http.IncomingMessage) => string | undefined } = {}) {
+export function deskHandler(ws: Workspace, opts: { user?: (req: http.IncomingMessage) => string | undefined; ext?: DeskExtension } = {}) {
   const ui = uiDir();
   const who = (req: http.IncomingMessage) => opts.user?.(req) ?? (req.headers['x-forwarded-user'] as string | undefined) ?? ws.config.curator;
 
@@ -37,7 +38,9 @@ export function deskHandler(ws: Workspace, opts: { user?: (req: http.IncomingMes
       }
       const open = listCorrections(ws, 'open');
       const releases = ws.listSkills().reduce((n, s) => n + listReleases(ws, s).length, 0);
-      return { org: ws.config.org, rung: ws.config.rung, curator: ws.config.curator, user: who(req), store: openStore(ws).describe(), models: ws.config.models.map(m => ({ name: m.name, provider: m.provider, model: m.model, key_set: m.provider === 'offline' || !!(m.key_env && process.env[m.key_env]) })), audience: ws.config.audience ?? {}, sharing: ws.config.sharing, skills, open: open.length, releases };
+      const pages = [];
+      for (const p of opts.ext?.pages ?? []) { let count = 0; try { count = (await p.count?.()) ?? 0; } catch { /* shown without a count */ } pages.push({ key: p.key, label: p.label, count }); }
+      return { pages, org: ws.config.org, rung: ws.config.rung, curator: ws.config.curator, user: who(req), store: openStore(ws).describe(), models: ws.config.models.map(m => ({ name: m.name, provider: m.provider, model: m.model, key_set: m.provider === 'offline' || !!(m.key_env && process.env[m.key_env]) })), audience: ws.config.audience ?? {}, sharing: ws.config.sharing, skills, open: open.length, releases };
     }],
     ['GET', /^\/api\/inbox$/, () => {
       const groups = clusters(listCorrections(ws, 'open'));
@@ -88,6 +91,14 @@ export function deskHandler(ws: Workspace, opts: { user?: (req: http.IncomingMes
           const origin = req.headers.origin;
           if (origin && new URL(origin).host !== req.headers.host) return send(res, 403, { error: 'Cross-site request refused' });
         }
+        if (url.pathname.startsWith('/api/ext/')) {
+          const sub = url.pathname.slice('/api/ext'.length);
+          for (const r of opts.ext?.routes ?? []) {
+            const m = sub.match(r.path);
+            if (m && req.method === r.method) return send(res, 200, await r.handler(m, r.method === 'POST' ? await readBody(req) : undefined, who(req) ?? ''));
+          }
+          return send(res, 404, { error: 'Not found' });
+        }
         for (const [method, re, fn] of routes) {
           const m = url.pathname.match(re);
           if (m && req.method === method) {
@@ -96,6 +107,13 @@ export function deskHandler(ws: Workspace, opts: { user?: (req: http.IncomingMes
           }
         }
         return send(res, 404, { error: 'Not found' });
+      }
+      const extPage = url.pathname.match(/^\/ext\/([a-z0-9-]+)\.js$/);
+      if (extPage) {
+        const p = opts.ext?.pages.find(x => x.key === extPage[1]);
+        if (!p) return send(res, 404, { error: 'Not found' });
+        res.writeHead(200, { 'Content-Type': 'text/javascript', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' });
+        return res.end(p.source);
       }
       const rel = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
       const f = path.join(ui, path.normalize(rel).replace(/^(\.\.[/\\])+/, ''));
@@ -108,8 +126,8 @@ export function deskHandler(ws: Workspace, opts: { user?: (req: http.IncomingMes
   };
 }
 
-export function startDesk(ws: Workspace, port = 4747, host = process.env.SKILL_MONSTER_DESK_HOST ?? '127.0.0.1') {
-  const server = http.createServer(deskHandler(ws));
+export function startDesk(ws: Workspace, port = 4747, host = process.env.SKILL_MONSTER_DESK_HOST ?? '127.0.0.1', ext?: DeskExtension) {
+  const server = http.createServer(deskHandler(ws, { ext }));
   return new Promise<http.Server>((resolve, reject) => { server.once('error', reject); server.listen(port, host, () => resolve(server)); });
 }
 

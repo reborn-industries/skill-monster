@@ -29,7 +29,28 @@ export interface Extension {
   name: string;
   version: string;
   commands: Record<string, ExtensionCommand>;
+  /** Pages and API routes the paid edition adds to the Desk. Return undefined to add none (no licence, say). */
+  desk?: (ws: Workspace) => DeskExtension | undefined;
 }
+
+export interface DeskRoute {
+  method: 'GET' | 'POST';
+  /** Matched against the path after /api/ext, e.g. /^\/library\/queue$/. */
+  path: RegExp;
+  handler(match: RegExpMatchArray, body: any, user: string): Promise<unknown> | unknown;
+}
+
+export interface DeskPage {
+  /** Short id, used in the URL (#/<key>) and for the script (/ext/<key>.js). Letters, digits and dashes. */
+  key: string;
+  label: string;
+  /** Source of an ES module exporting render({ main, api, esc, toast, arg, refresh }), served at /ext/<key>.js. */
+  source: string;
+  /** Number shown next to the nav link, e.g. skills waiting for review. */
+  count?: () => number | Promise<number>;
+}
+
+export interface DeskExtension { pages: DeskPage[]; routes: DeskRoute[] }
 
 export const EXTENSION_PACKAGE = '@reborn-industries/skill-monster-enterprise';
 /** Path to an extension module, for development and tests. Overrides the package lookup. */

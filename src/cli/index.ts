@@ -500,7 +500,10 @@ async function main() {
   if (cmd === 'desk') {
     const { startDesk } = await import('../desk/server.js');
     const port = Number(str('port') ?? 4747);
-    await startDesk(ws, port);
+    const ext = await extension();
+    let deskExt;
+    try { deskExt = ext?.desk?.(ws); } catch (e) { console.error(warn(`Paid Desk pages not loaded: ${(e as Error).message}`)); }
+    await startDesk(ws, port, undefined, deskExt);
     console.log(banner(VERSION, [`${c.hi('The Desk')} is open at ${c.monster(`http://localhost:${port}`)}`, c.dim('Runs on this machine. Nothing leaves it. Ctrl+C to stop.')]));
     return;
   }
