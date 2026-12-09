@@ -1471,7 +1471,6 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 /* Home: what's a skill, and why it needs an owner */
 .sk-layout{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:32px;align-items:start}
 .sk-more{margin-top:16px}
-.sk-more .sk-file{margin-top:10px}
 /* Shared expander */
 .sm-more > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1.5px dashed var(--border-strong);border-radius:var(--r-sm);background:transparent;font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--text)}
 .sm-more > summary::-webkit-details-marker{display:none}
@@ -1483,13 +1482,24 @@ strong,b{font-family:var(--font-mono);font-weight:600}
 .pilot-more{margin-top:24px}
 .pilot-more .pilot-split{margin-top:18px}
 .sk-panel{display:flex;flex-direction:column;border:2px solid var(--border-strong);border-radius:var(--r-sm);box-shadow:3px 3px 0 var(--hard-shadow);min-width:0}
-.sk-file{background:var(--term-bg);color:var(--term-text);border-color:var(--term-border)}
-.sk-file-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;background:var(--term-bar);border-bottom:1.5px solid var(--term-border);color:var(--monster)}
-.sk-ver{font-family:var(--font-mono);font-size:12px;color:var(--term-dim)}
-.sk-file-body{list-style:none;padding:12px 13px 0;font-family:var(--font-mono);font-size:13px;line-height:1.45;display:flex;flex-direction:column;gap:8px}
-.sk-k{color:var(--monster);margin-right:4px}
 .sk-cap{margin-top:auto;padding:12px 13px;font-size:14px;line-height:1.4;color:var(--text-2)}
-.sk-file .sk-cap{color:var(--term-dim)}
+/* "Look inside a skill": a plain document card, not a terminal, so it reads as a file anyone could write */
+.sk-more .sk-doc{margin-top:12px}
+.sk-doc{background:var(--paper-card)}
+.sk-doc-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;border-bottom:1.5px solid var(--border);background:var(--surface-2)}
+.sk-doc-name{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--text);min-width:0;overflow-wrap:anywhere}
+.sk-doc-name .ic{width:15px;height:15px;flex:none}
+.sk-doc-body{padding:14px 14px 16px}
+.sk-doc-meta{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sk-doc-meta li{display:inline-flex;align-items:baseline;gap:6px;padding:3px 8px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:13.5px;font-weight:600;color:var(--text)}
+.sk-doc-meta span{font-family:var(--font-mono);font-size:11.5px;font-weight:400;text-transform:uppercase;letter-spacing:.04em;color:var(--text-3)}
+.sk-doc-h{margin:0 0 6px;font-family:var(--font-mono);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3)}
+.sk-doc-rules{margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.45;color:var(--text)}
+.sk-doc-rules li{margin:3px 0;padding-left:2px}
+.sk-doc-rules li::marker{font-family:var(--font-mono);font-size:13px;color:var(--text-3)}
+.sk-doc-ex{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;padding:9px 11px;border-left:3px solid var(--monster-border);background:var(--monster-soft);font-size:15px}
+.sk-doc-q{color:var(--text-2)}
+.sk-doc-a{font-family:var(--font-mono);font-weight:600;color:var(--ok)}
 .sk-cmp{background:var(--bg)}
 .sk-teams{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:13px}
 .sk-cmp-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;text-align:left;border-bottom:1.5px solid var(--border)}
@@ -1521,10 +1531,7 @@ strong,b{font-family:var(--font-mono);font-weight:600}
   .sk-teams thead th .m-tile{display:none}
   .sk-teams thead th > span:last-child{margin-left:0}
   .sk-hide-sm{display:none}
-  .sk-file .sk-cap{display:none}
-  .sk-file-body{padding-bottom:12px}
   .sk-v{display:block;min-width:0}
-  .sk-file-body{gap:6px}
 }
 
 /* ---------- Skill Library (/library/, /check/, home band) ---------- */
@@ -1612,4 +1619,23 @@ strong,b{font-family:var(--font-mono);font-weight:600}
   .lib-table td:last-child{white-space:normal}
   .lib-facts div{flex-direction:column;gap:2px}
   .lib-facts dd{text-align:left}
+}
+
+/* Home: IT and security band, with the Skill Library label beside it */
+.it-lib{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.it-lib .sec-h2{color:var(--term-text);font-size:clamp(24px,2.8vw,32px)}
+.it-list{list-style:none;margin:22px 0 0;padding:0}
+.it-list li{padding:12px 0;border-top:1.5px solid var(--term-border)}
+.it-list li:last-child{border-bottom:1.5px solid var(--term-border)}
+.it-list h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--font-mono);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--monster)}
+.it-list p{font-size:15px;line-height:1.45;color:var(--term-dim);margin-top:4px}
+.it-new{padding:2px 6px;font-size:10.5px;letter-spacing:.06em;background:var(--monster);color:var(--ink-fixed);border-radius:2px}
+.it-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
+.lib-card-sm{box-shadow:5px 5px 0 var(--monster)}
+@media (max-width:980px){.it-lib{grid-template-columns:minmax(0,1fr);gap:28px}}
+.lib-card{color:var(--text)}
+@media (max-width:640px){
+  .lib-card-sm .lib-facts div{flex-direction:row}
+  .lib-card-sm .lib-facts dd{text-align:right}
+  .it-links{gap:0 18px}
 }

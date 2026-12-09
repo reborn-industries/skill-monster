@@ -67,7 +67,7 @@ ${chat ? `<div class="start-term-row start-chat"><span class="start-prompt">Or, 
 }
 
 // ---------- layout ----------
-const NAV = [['/use-cases/', 'Use cases'], ['/pilot/', 'Pilot'], ['/pricing/', 'Pricing'], ['/it-review/', 'IT review'], ['/install/', 'Get started']];
+const NAV = [['/use-cases/', 'Use cases'], ['/library/', 'Skill Library'], ['/pilot/', 'Pilot'], ['/pricing/', 'Pricing'], ['/it-review/', 'IT review'], ['/install/', 'Get started']];
 
 // One header for every page, so the nav doesn't jump between the v5 pages (overview, pilot, pricing,
 // use cases) and the rest. On phones the links fold into a menu button that site.js / v5.js reveal;
@@ -370,6 +370,12 @@ const LIB_CARD = `<figure class="lib-card" aria-label="Sample skill label">
   <div class="lib-card-get"><span class="lib-btn lib-btn-p">Get</span><span class="lib-card-note">Claude · ChatGPT · Copilot</span></div>
 </figure>`;
 
+// Shorter label for the overview: the four answers a sponsor or IT lead looks for first.
+const LIB_CARD_SM = LIB_CARD
+  .replace('class="lib-card"', 'class="lib-card lib-card-sm"')
+  .replace(/\s*<div><dt>Does what it says<\/dt>.*?<\/div>/, '')
+  .replace(/\s*<div><dt>Correct answers.*?<\/div>/, '');
+
 // Prices are shown in US dollars. Each one is a button with a tooltip giving rough euro and pound
 // amounts, so it opens on hover, on tap and from the keyboard. Rates live in config.fx.
 const FX_SIGN = { EUR: '€', GBP: '£' };
@@ -386,7 +392,7 @@ function priceTip(key) {
 const pilotForm = key => v5Src('form.html').replaceAll('{{K}}', key).replaceAll('{{EMAIL}}', esc(config.contactEmail));
 
 function v5Page(id, { meta = V5[id], src = v5Src(`${id}.html`), navId = id } = {}) {
-  let body = src.replaceAll('{{LIB_CARD}}', LIB_CARD).replace(/\{\{(UC_\w+)\}\}/g, (_, k) => UC_TOKENS[k]()).replace(/\{\{FORM:(\w+)\}\}/g, (_, k) => pilotForm(k)).replace(/\{\{PRICE:(\w+)\}\}/g, (_, k) => priceTip(k)).replaceAll('pilot@skillmonster.ai', esc(config.contactEmail));
+  let body = src.replaceAll('{{LIB_CARD}}', LIB_CARD).replaceAll('{{LIB_CARD_SM}}', LIB_CARD_SM).replace(/\{\{(UC_\w+)\}\}/g, (_, k) => UC_TOKENS[k]()).replace(/\{\{FORM:(\w+)\}\}/g, (_, k) => pilotForm(k)).replace(/\{\{PRICE:(\w+)\}\}/g, (_, k) => priceTip(k)).replaceAll('pilot@skillmonster.ai', esc(config.contactEmail));
   // Pages without the form on them send every pilot button to the form on /pilot/.
   const hasForm = body.includes('id="start"');
   if (!hasForm) body = body.replaceAll('href="#start"', 'href="/pilot/#start"');
