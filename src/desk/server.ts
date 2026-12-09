@@ -10,6 +10,7 @@ import { checkSkill } from '../core/checkup.js';
 import { buildDigest } from '../core/digest.js';
 import { openStore } from '../stores/index.js';
 import type { DeskExtension } from '../core/extension.js';
+import { adoptModel, checkModel, headline, listChecks, upgradeMarkdown } from '../core/models.js';
 
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
@@ -40,7 +41,7 @@ export function deskHandler(ws: Workspace, opts: { user?: (req: http.IncomingMes
       const releases = ws.listSkills().reduce((n, s) => n + listReleases(ws, s).length, 0);
       const pages = [];
       for (const p of opts.ext?.pages ?? []) { let count = 0; try { count = (await p.count?.()) ?? 0; } catch { /* shown without a count */ } pages.push({ key: p.key, label: p.label, count }); }
-      return { pages, org: ws.config.org, rung: ws.config.rung, curator: ws.config.curator, user: who(req), store: openStore(ws).describe(), models: ws.config.models.map(m => ({ name: m.name, provider: m.provider, model: m.model, key_set: m.provider === 'offline' || !!(m.key_env && process.env[m.key_env]) })), audience: ws.config.audience ?? {}, sharing: ws.config.sharing, skills, open: open.length, releases };
+      return { pages, org: ws.config.org, rung: ws.config.rung, curator: ws.config.curator, user: who(req), store: openStore(ws).describe(), models: ws.config.models.map(m => ({ name: m.name, provider: m.provider, model: m.model, key_set: m.provider === 'offline' || !!(m.key_env && process.env[m.key_env]) })), audience: ws.config.audience ?? {}, sharing: ws.config.sharing, skills, open: open.length, releases, upgrades: listChecks(ws).filter(r => r.verified && !r.adopted_at && ws.config.models.find(m => m.name === r.name)?.model !== r.model).length };
     }],
     ['GET', /^\/api\/inbox$/, () => {
       const groups = clusters(listCorrections(ws, 'open'));
@@ -76,6 +77,15 @@ export function deskHandler(ws: Workspace, opts: { user?: (req: http.IncomingMes
       return { sharing: ws.config.sharing };
     }],
     ['GET', /^\/api\/digest$/, () => buildDigest(ws)],
+    ['GET', /^\/api\/models$/, () => ({
+      models: ws.config.models.map(m => ({ name: m.name, provider: m.provider, model: m.model })),
+      checks: listChecks(ws).map(r => ({ ...r, headline: headline(r), markdown: upgradeMarkdown(r, { org: ws.config.org }), current: ws.config.models.find(m => m.name === r.name)?.model === r.model })),
+    })],
+    ['POST', /^\/api\/models\/check$/, async (_m, b, req) => {
+      if (typeof b.model !== 'string' || !/^[\w.:/@-]{1,120}$/.test(b.model)) throw new Error('Give the vendor model id, e.g. claude-opus-5-5');
+      return checkModel(ws, b.model, { name: b.name || undefined, offline: !!b.offline, by: who(req) });
+    }],
+    ['POST', /^\/api\/models\/adopt$/, (_m, b) => adoptModel(ws, String(b.name), String(b.model))],
   ];
 
   return async (req: http.IncomingMessage, res: http.ServerResponse) => {

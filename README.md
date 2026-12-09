@@ -21,6 +21,7 @@ A model that fails a guard test stays on the last version that passed, so a fix 
 | A wiki or shared doc | Nobody hears about wrong answers, and nothing checks that the assistant actually follows the page. |
 | Prompt files people write themselves | Every team keeps its own copy, the copies drift apart, and nobody knows which is right. |
 | One person updating things by hand | It works until they're on holiday. There's no record of who changed what, or why. |
+| Waiting for your AI vendor to build it | A vendor tests its new model on its own benchmarks, not on your refund policy. Skill Monster reruns your skills' tests on every vendor's new model and keeps people on the last version that was right ([model upgrade report](docs/MODEL-UPGRADES.md)). |
 
 ## Nothing leaves your company
 
@@ -134,6 +135,8 @@ No API key? Run guard tests through a model login you already have, such as Clau
 The program gets the question on stdin and prints the answer. `{system_file}` becomes a temporary file holding the skill, deleted afterwards.
 
 No model access from where Skill Monster runs at all (a sandboxed agent, a locked-down laptop)? Use `provider: answers`. `skill-monster test <skill> --emit-prompts q.yaml` writes the skill and every question to a file; answer them anywhere you have a model, in fresh chats, with the rubric verdicts too; then `skill-monster test <skill> --answers q.yaml` grades them and `release --answers q.yaml` records the result. A file made for older content is refused.
+
+New model out? `skill-monster models check claude-opus-5-5` reruns every skill's guard tests on it and reports which skills still answer right; `models adopt` switches with failing skills pinned to their last passing version. See [docs/MODEL-UPGRADES.md](docs/MODEL-UPGRADES.md).
 
 `provider: offline` is a built-in stand-in with no network, for demos and CI dry runs.
 

@@ -18,6 +18,7 @@ async function refresh() {
   $('#c-inbox').textContent = state.open || '';
   $('#c-skills').textContent = state.skills.length || '';
   $('#c-releases').textContent = state.releases || '';
+  $('#c-models').textContent = state.upgrades || '';
   for (const p of state.pages || []) {
     let a = document.querySelector(`nav a[data-k="${p.key}"]`);
     if (!a) { a = document.createElement('a'); a.href = `#/${p.key}`; a.dataset.k = p.key; $('#links').insertBefore(a, $('#links a[data-k="settings"]')); }
@@ -113,7 +114,7 @@ async function review(id) {
 
 // ---------- Skills ----------
 function skills() {
-  $('#main').innerHTML = `<div class="top"><div><h1>Skills</h1><div class="sub">${state.skills.length} skills · store: ${esc(state.store)}</div></div></div><div class="pad"><div class="box"><table><thead><tr><th>Skill</th><th>Released</th><th>Owner</th><th>Works on</th><th>Blanks</th></tr></thead><tbody>${state.skills.map(s => `<tr><td><a href="#/skill/${esc(s.name)}"><b class="mono">${esc(s.name)}</b></a><div class="small dim">${esc(s.title)}</div></td><td class="mono">${esc(s.released ?? 'unreleased')}</td><td>${esc(s.owner)}</td><td>${worksOn(s.works_on)}</td><td>${s.blanks ?? '–'}</td></tr>`).join('') || '<tr><td colspan="5" class="dim">No skills yet. Run <span class="mono">skill-monster starters</span>, then <span class="mono">skill-monster new Run <span class="mono">skill-monster new product-analytics-kb</span>.lt;starterRun <span class="mono">skill-monster new product-analytics-kb</span>.gt;</span>.</td></tr>'}</tbody></table></div></div>`;
+  $('#main').innerHTML = `<div class="top"><div><h1>Skills</h1><div class="sub">${state.skills.length} skills · store: ${esc(state.store)}</div></div></div><div class="pad"><div class="box"><table><thead><tr><th>Skill</th><th>Released</th><th>Owner</th><th>Works on</th><th>Blanks</th></tr></thead><tbody>${state.skills.map(s => `<tr><td><a href="#/skill/${esc(s.name)}"><b class="mono">${esc(s.name)}</b></a><div class="small dim">${esc(s.title)}</div></td><td class="mono">${esc(s.released ?? 'unreleased')}</td><td>${esc(s.owner)}</td><td>${worksOn(s.works_on)}</td><td>${s.blanks ?? '–'}</td></tr>`).join('') || '<tr><td colspan="5" class="dim">No skills yet. Run <span class="mono">skill-monster starters</span>, then <span class="mono">skill-monster new &lt;starter&gt;</span>.</td></tr>'}</tbody></table></div></div>`;
 }
 
 async function skill(name) {
@@ -169,6 +170,55 @@ function settings() {
   });
 }
 
+// ---------- Models (upgrade report) ----------
+const UPGRADE = { ready: ['ok', 'Still right'], pinned: ['warn', 'Pinned'], held: ['fail', 'Held'], 'not-run': ['', 'Not run'], unreleased: ['', 'Unreleased'] };
+async function models(sel) {
+  const d = await api('/models');
+  const r = d.checks.find(c => `${c.name}:${c.model}` === decodeURIComponent(sel || '')) ?? d.checks[0];
+  const open = d.checks.filter(c => !c.current && !c.adopted_at).length;
+  $('#c-models').textContent = open || '';
+  const n = r ? r.summary.total - r.summary.unreleased - r.summary.not_run : 0;
+  const people = (state.audience || {})[r?.name] ?? null;
+  const report = r ? `<div class="box u10">
+      <div class="u1 up-head"><div><div class="lbl">Model upgrade report · ${esc(r.name)}</div><div class="u4">${r.summary.ready} of ${n} still right</div><div class="small muted">${esc(r.headline)}</div></div>
+      <div class="up-act">${r.current || r.adopted_at ? `<span class="tag ok">In use since ${esc((r.adopted_at || r.checked_at).slice(0, 10))}</span>` : `<button class="btn p" id="adopt">Switch ${esc(r.name)} to ${esc(r.model)}</button>`}<button class="btn" id="dl">Download report</button></div></div>
+      <div class="up-stats u6">${[['ok', r.summary.ready, 'Still right', 'They move to the new model as they are.'], ['warn', r.summary.pinned, 'Pinned', 'Stay on the last version that passed.'], ['fail', r.summary.held, 'Held', `No version passes. ${esc(r.name)} users don't get them until fixed.`], ['', r.summary.not_run, 'Not run', 'No key, or the model was offline.']].map(([k, v, l, h]) => `<div class="up-stat ${k}"><b>${v}</b><span>${l}</span><small>${h}</small></div>`).join('')}</div>
+      ${!r.current && !r.adopted_at ? `<div class="small dim u6">Nothing changes until you switch. ${people ? `${people} people use ${esc(r.name)}. ` : ''}After the switch, each skill is served at the version in "People get".</div>` : ''}
+    </div>
+    <div class="box up-table"><table><thead><tr><th>Skill</th><th>${r.replaces ? `On ${esc(r.replaces)}` : 'Before'}</th><th>On ${esc(r.model)}</th><th>People get</th><th>Failing tests</th></tr></thead><tbody>${r.skills.map(k => {
+      const t = k.tried[0]; const [cls, word] = UPGRADE[k.status];
+      return `<tr><td><a href="#/skill/${esc(k.skill)}"><b class="mono">${esc(k.skill)}</b></a> <span class="dim mono">${esc(k.latest ?? '')}</span><div class="small dim">${esc(k.owner)}</div></td>
+        <td>${k.before ? (k.before.tested ? `${k.before.pass} / ${k.before.total}` : '<span class="dim">not run</span>') : '–'}</td>
+        <td>${t ? `${t.pass} / ${t.total}` : `<span class="dim">${esc(k.note ?? '–')}</span>`}</td>
+        <td><span class="tag ${cls}">${word}</span> ${k.serves ? `<span class="mono">${esc(k.serves)}</span>` : ''}${k.status === 'pinned' ? `<div class="small dim">${esc(k.latest)} held until it passes</div>` : ''}</td>
+        <td class="small">${t?.failed.length ? t.failed.map(id => `<div><span class="mono">${esc(id)}</span> <span class="dim">${esc(t.reasons[id] ?? '')}</span></div>`).join('') : '–'}</td></tr>`;
+    }).join('')}</tbody></table></div>` : `<div class="box empty"><img src="mascot.svg" alt=""><b>No upgrade checks yet.</b><div class="small">When a vendor ships a new model, check it here before anyone switches. Every skill's own guard tests run on it, on your key.</div></div>`;
+  $('#main').innerHTML = `<div class="top"><div><h1>Models</h1><div class="sub">New model out? Check every skill on it before anyone switches.</div></div></div>
+  <div class="pad">
+    <div class="box u9"><div class="lbl">Check a new model</div>
+      <div class="up-form"><label class="f">Vendor model id<input type="text" id="mid" placeholder="e.g. claude-opus-5-5" autocomplete="off"></label>
+      <label class="f">Replaces<select id="mfor"><option value="">Same vendor (automatic)</option>${d.models.map(m => `<option value="${esc(m.name)}">${esc(m.name)} · ${esc(m.model)}</option>`).join('')}</select></label>
+      <button class="btn p" id="run">Run upgrade check</button></div>
+      <div class="small dim">Runs each skill's guard tests on the new model with your own key. A skill that fails is tried on its earlier releases, so you see which version people would get.</div>
+      <div id="err"></div></div>
+    ${report}
+    <div><div class="lbl">In use</div><div class="box"><table><tbody>${d.models.map(m => `<tr><td><b>${esc(m.name)}</b></td><td class="mono">${esc(m.provider)} · ${esc(m.model)}</td></tr>`).join('')}</tbody></table></div></div>
+    ${d.checks.length > 1 ? `<div><div class="lbl">Earlier checks</div><div class="box"><table><tbody>${d.checks.map(c => `<tr><td><a href="#/models/${encodeURIComponent(`${c.name}:${c.model}`)}" class="mono">${esc(c.model)}</a> <span class="dim">for ${esc(c.name)}</span></td><td>${c.summary.ready} still right · ${c.summary.pinned} pinned · ${c.summary.held} held</td><td class="dim">${esc(c.checked_at.slice(0, 10))}${c.adopted_at ? ' · adopted' : ''}${c.verified ? '' : ' · <span class="tag fail">signature broken</span>'}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+  </div>`;
+  $('#run').onclick = async () => {
+    const model = $('#mid').value.trim(); if (!model) { $('#mid').focus(); return; }
+    $('#run').disabled = true; $('#run').textContent = `Testing every skill on ${model}…`; $('#err').innerHTML = '';
+    try { const x = await api('/models/check', { model, name: $('#mfor').value }); toast(`<b>${esc(x.model)} checked.</b> ${x.summary.ready} still right, ${x.summary.pinned} pinned, ${x.summary.held} held.`); location.hash = `#/models/${encodeURIComponent(`${x.name}:${x.model}`)}`; models(`${x.name}:${x.model}`); }
+    catch (e) { $('#run').disabled = false; $('#run').textContent = 'Run upgrade check'; $('#err').innerHTML = `<div class="err u6">${esc(e.message)}</div>`; }
+  };
+  if (r) $('#dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([r.markdown], { type: 'text/markdown' })); a.download = `model-upgrade-${r.model}.md`; a.click(); };
+  if ($('#adopt')) $('#adopt').onclick = async () => {
+    if (!confirm(`Switch ${r.name} to ${r.model}? ${r.summary.pinned + r.summary.held ? `${r.summary.pinned} skills stay pinned and ${r.summary.held} are held for ${r.name} users.` : 'Every skill passed.'}`)) return;
+    try { await api('/models/adopt', { name: r.name, model: r.model }); toast(`<b>${esc(r.name)} now uses ${esc(r.model)}.</b> Each skill is served at the version that passed.`); await refresh(); models(`${r.name}:${r.model}`); }
+    catch (e) { $('#err').innerHTML = `<div class="err u6">${esc(e.message)}</div>`; }
+  };
+}
+
 async function route() {
   const [, view, arg] = (location.hash || '#/inbox').split('/');
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.k === (view === 'review' ? 'inbox' : view === 'skill' ? 'skills' : view)));
@@ -179,6 +229,7 @@ async function route() {
     else if (view === 'skill') await skill(arg);
     else if (view === 'releases') await releases();
     else if (view === 'settings') settings();
+    else if (view === 'models') await models(arg);
     else if ((state.pages || []).some(p => p.key === view)) { const mod = await import(`/ext/${view}.js`); await mod.render({ main: $('#main'), api, esc, toast, arg, refresh }); }
     else await inbox(arg);
   } catch (e) { $('#main').innerHTML = `<div class="pad"><div class="err">${esc(e.message)}</div></div>`; }

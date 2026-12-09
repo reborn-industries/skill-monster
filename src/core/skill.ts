@@ -17,15 +17,24 @@ export function saveSkill(ws: Workspace, meta: SkillMeta) {
 }
 
 export function loadTests(ws: Workspace, name: string): GuardTest[] {
-  const d = path.join(ws.skillDir(name), 'tests');
+  return loadTestsFrom(path.join(ws.skillDir(name), 'tests'));
+}
+
+/**
+ * Guard tests from a tests/ folder. fallback: another tests/ folder to read question and golden
+ * files from when d lacks them (a release snapshot keeps only the .yaml files).
+ */
+export function loadTestsFrom(d: string, fallback?: string): GuardTest[] {
   if (!fs.existsSync(d)) return [];
   return fs.readdirSync(d).filter(f => f.endsWith('.yaml')).sort().map(f => {
     const t = readYaml<GuardTest>(path.join(d, f));
     const file = (rel: string) => {
-      const p = path.resolve(d, rel);
-      if (path.relative(d, p).startsWith('..')) throw new Error(`tests/${f}: "${rel}" must be inside the skill's tests folder.`);
-      if (!fs.existsSync(p)) throw new Error(`tests/${f}: "${rel}" is missing from the skill's tests folder.`);
-      return fs.readFileSync(p, 'utf8');
+      for (const base of [d, fallback].filter(Boolean) as string[]) {
+        const p = path.resolve(base, rel);
+        if (path.relative(base, p).startsWith('..')) throw new Error(`tests/${f}: "${rel}" must be inside the skill's tests folder.`);
+        if (fs.existsSync(p)) return fs.readFileSync(p, 'utf8');
+      }
+      throw new Error(`tests/${f}: "${rel}" is missing from the skill's tests folder.`);
     };
     if (t.question_file && !t.question) t.question = file(t.question_file);
     if (t.expect?.golden) t.golden_text = file(t.expect.golden);

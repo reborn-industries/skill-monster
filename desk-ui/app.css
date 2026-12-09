@@ -71,3 +71,12 @@ pre.json{font:12px var(--mono);background:var(--surface-2);padding:10px;margin:0
 .u8{padding:12px 14px;background:var(--surface-2)}
 .u9{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .u10{padding:14px 16px}
+.up-act{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.up-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.up-stat{border:1px solid var(--border);border-radius:3px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:var(--surface-2)}
+.up-stat b{font:800 24px var(--disp)}.up-stat span{font-weight:600}.up-stat small{color:var(--text-3);font-size:11.5px}
+.up-stat.ok{box-shadow:inset 3px 0 0 var(--ok)}.up-stat.warn{box-shadow:inset 3px 0 0 var(--warn)}.up-stat.fail{box-shadow:inset 3px 0 0 var(--fail)}
+.up-form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.up-head{flex-wrap:wrap}.up-act .btn{white-space:nowrap}
+.up-table{overflow-x:auto}.up-table table{min-width:720px}
+@media (max-width:860px){.up-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.up-form{grid-template-columns:1fr}}
