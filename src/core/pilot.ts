@@ -3,6 +3,7 @@ import type { PilotConfig } from './types.js';
 import { listReleases } from './release.js';
 import { listCorrections } from './corrections.js';
 import { licenseStatus, editionName } from './license.js';
+import { loadRecord, isReviewed } from './registry.js';
 
 export const DEFAULT_CRITERIA: PilotConfig['criteria'] = {
   skills_live: 3, users: 25, corrections_closed: 10, median_days_to_close: 5, all_models_passing: true,
@@ -67,6 +68,15 @@ export function buildPilotReport(ws: Workspace, today = new Date().toISOString()
     const sick = latest.flatMap(r => Object.entries(r.works_on).filter(([, w]) => w.tested && w.failed.length).map(([m]) => `${r.skill} on ${m}`));
     const untested = latest.length === 0;
     lines.push({ criterion: 'Every latest release passes on every tested model', target: 'yes', actual: untested ? 'no releases yet' : sick.length ? `no: ${sick.join(', ')}` : 'yes', met: !untested && !sick.length });
+  }
+  if (crit.skills_scanned !== undefined) {
+    const scanned = skills.filter(n => loadRecord(ws, n)).length;
+    lines.push({ criterion: 'Skills scanned by the Skill Library', target: `${crit.skills_scanned}`, actual: `${scanned}`, met: scanned >= crit.skills_scanned });
+  }
+  if (crit.unreviewed_in_use !== undefined) {
+    const live = latest.filter(r => Object.values(r.works_on).some(w => w.tested && !w.failed.length)).map(r => r.skill);
+    const unreviewed = live.filter(n => !isReviewed(loadRecord(ws, n))).length;
+    lines.push({ criterion: 'Live skills without a security approval', target: `${crit.unreviewed_in_use} or fewer`, actual: `${unreviewed}`, met: unreviewed <= crit.unreviewed_in_use });
   }
   const met = lines.filter(l => l.met).length;
   return {

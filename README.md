@@ -33,6 +33,10 @@ A model that fails a guard test stays on the last version that passed, so a fix 
 
 That means most teams can start without a security review. If yours needs one, [docs/SECURITY.md](docs/SECURITY.md) answers the usual questions.
 
+## Is this skill safe?
+
+`skill-monster scan` checks any skill before anyone installs it, yours or one from the internet: hidden instructions, data sent out, programs it runs, code it downloads, secrets it reaches for or carries, the access it asks for, and the packages it pulls in. Offline, free, with SARIF output for pull requests. See [docs/SCANNING.md](docs/SCANNING.md). The paid Skill Library adds a catalogue anyone can browse, owner and IT approvals, a model review on your own key and nightly rescans.
+
 ## Free core, paid edition
 
 The core in this repo is free and open source (Apache-2.0), and stays that way. Companies that roll Skill Monster out across teams can buy the paid edition: strict privacy mode (GDPR, CCPA, works councils), pilot and quarterly reports, smart sorting of corrections, a Microsoft Teams app, support, and for Enterprise SSO, audit export, managed hosting in a US or EU region and a DPA. It starts with a free 60-day pilot. See [docs/EDITIONS.md](docs/EDITIONS.md) and [skillmonster.ai/pricing](https://skillmonster.ai/pricing/).
@@ -84,7 +88,7 @@ Run `skill-monster starters` to list them.
 |---|---|
 | **Your assistant** | `skill-monster mcp` is an MCP connector. Add it to Claude, ChatGPT, Cursor or any MCP client. It serves the right version for that model, previews a correction before sending it, and shows receipts. |
 | **The Desk** | `skill-monster desk` opens the curator's home at http://localhost:4747. It has the inbox, review with a diff and a guard test, rollout by model, version history with signature checks, and settings. It runs on your machine only. |
-| **Terminal** | Every command: `check`, `test`, `release`, `verify`, `correct`, `inbox`, `approve`, `digest`, `export`, `report`. |
+| **Terminal** | Every command: `check`, `scan`, `test`, `release`, `verify`, `correct`, `inbox`, `approve`, `digest`, `export`, `report`. |
 | **Pull requests** | Copy [templates/skill-monster-pr.yml](templates/skill-monster-pr.yml) into `.github/workflows/`. Every change to a skill gets a check-up and a works-on table as a comment. |
 | **Team chat** | `skill-monster digest --post` sends the Monday digest to a Slack or Teams webhook (`SKILL_MONSTER_CHAT_WEBHOOK`). The paid edition adds Slack and Microsoft Teams apps: flag a wrong answer from any message, get a receipt when the fix is live, and approve from a sorted digest. They run on your server and send nothing to us. See [docs/EDITIONS.md](docs/EDITIONS.md). |
 | **Other tools** | `skill-monster export --format agent-skill|agents-md|instructions` gives you a released version as a file for tools that don't use MCP. |

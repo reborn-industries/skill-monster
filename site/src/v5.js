@@ -73,6 +73,11 @@
     var to = form.getAttribute('data-to');
     var key = form.getAttribute('data-key');
     var val = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+    // Arriving from the Skill Library or the free checker ticks that interest.
+    if (key === 'lib' || /[?&]interest=library\b/.test(location.search)) {
+      var lib = form.querySelector('input[name="interest"][value="Skill Library"]');
+      if (lib) { lib.checked = true; lib.closest('.chip-opt').classList.add('is-checked'); }
+    }
 
     form.addEventListener('change', function (e) {
       if (e.target.type !== 'checkbox' && e.target.type !== 'radio') return;
@@ -93,6 +98,7 @@
       }
       var tools = Array.prototype.map.call(form.querySelectorAll('input[name="tools"]:checked'), function (c) { return c.value; });
       var chat = form.querySelector('input[name="chat-' + key + '"]:checked');
+      var interest = Array.prototype.map.call(form.querySelectorAll('input[name="interest"]:checked'), function (c) { return c.value; });
       var body = [
         'Hi Skill Monster team,', '',
         'We would like to request a free 60-day pilot.', '',
@@ -102,6 +108,7 @@
         'People: ' + (val('size') || 'Not specified'),
         'AI tools in use: ' + (tools.length ? tools.join(', ') : 'Not specified'),
         'Team chat: ' + (chat ? chat.value : 'Not specified'),
+        'Interested in: ' + (interest.length ? interest.join(', ') : 'Not specified'),
         'What our AI gets wrong most: ' + (val('wrong') || 'Not specified'), ''
       ].join('\n');
       var href = 'mailto:' + to + '?subject=' + encodeURIComponent('Skill Monster 60-day pilot: ' + company) + '&body=' + encodeURIComponent(body);

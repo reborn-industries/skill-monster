@@ -1,0 +1,114 @@
+<section class="web-band hero-band" aria-labelledby="lib-h1">
+    <div class="web-in lib-hero">
+      <div>
+        <span class="px-label px-pill">Skill Library</span>
+        <h1 id="lib-h1" class="hero-h1">Know every skill your AI uses. <span class="mark-hl">Check it before anyone installs it.</span></h1>
+        <p class="sec-lead">One catalogue anyone can browse, one plain label on every skill, and a scan before anything reaches an assistant. It covers every assistant your company uses, not just one.</p>
+        <div class="lib-ctas">
+          <a class="brutal-btn" href="#start">Start free pilot</a>
+          <a class="brutal-btn brutal-btn-sec" href="/check/">Try the free checker</a>
+        </div>
+      </div>
+      {{LIB_CARD}}
+    </div>
+  </section>
+
+  <section class="web-band web-band-surface web-band-compact" aria-labelledby="lib-labels-h2">
+    <div class="web-in">
+      <h2 id="lib-labels-h2" class="sec-h2">Three labels. Same words everywhere.</h2>
+      <div class="lib-labels">
+        <div><span class="lib-lab lib-safe">Safe to use</span><p>Passed the scan, approved by its owner and by IT, passing its guard tests on your models. People click Get.</p></div>
+        <div><span class="lib-lab lib-ask">Ask first</span><p>It needs something extra, usually because it runs code or reaches a website. People press Request access. IT decides.</p></div>
+        <div><span class="lib-lab lib-block">Blocked</span><p>Something in it is unsafe. It cannot be downloaded or served, and the page says what was found.</p></div>
+      </div>
+      <p class="lib-note">The label never says "secure" or "certified". A scan lowers risk; it does not prove a skill is safe.</p>
+    </div>
+  </section>
+
+  <section class="web-band" aria-labelledby="lib-checks-h2">
+    <div class="web-in">
+      <h2 id="lib-checks-h2" class="sec-h2">Nine checks, each a question anyone would ask.</h2>
+      <p class="sec-lead">Rules decide on their own and run offline. The model review runs on your company's own AI key and can only add a flag, never clear one.</p>
+      <div class="lib-table-wrap">
+        <table class="lib-table">
+          <thead><tr><th scope="col">Question on the label</th><th scope="col">What it looks for</th><th scope="col">Edition</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hidden instructions</th><td>Text telling the AI to ignore you or keep secrets from you; invisible characters, hidden comments, encoded blobs</td><td>Free rules, paid review</td></tr>
+            <tr><th scope="row">Sends your data anywhere</th><td>Web requests, webhooks, email, data put into a link; any site not on your allowed list</td><td>Free</td></tr>
+            <tr><th scope="row">Runs programs on your computer</th><td>Bundled scripts and programs, and what they touch</td><td>Free</td></tr>
+            <tr><th scope="row">Downloads and runs code</th><td>"curl | sh", running decoded or downloaded text, startup changes</td><td>Free</td></tr>
+            <tr><th scope="row">Reaches for your secrets</th><td>SSH keys, cloud credentials, .env files, browser logins, password stores</td><td>Free</td></tr>
+            <tr><th scope="row">Passwords, keys or personal data inside</th><td>API keys, tokens, private keys, emails, phone and card numbers</td><td>Free</td></tr>
+            <tr><th scope="row">Access it asks for</th><td>"Run any command", write access or the web, compared with what the skill is for</td><td>Free rules, paid review</td></tr>
+            <tr><th scope="row">Packages it pulls in</th><td>Unpinned versions and look-alike package names</td><td>Free</td></tr>
+            <tr><th scope="row">Does what it says</th><td>The description matches what the text and scripts do, plus guard tests on every model</td><td>Paid</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lib-note">The free rule scan is part of the open-source core: <code>npx skill-monster scan</code>. Mapped to the OWASP Agentic Skills Top 10 advice to scan skills at publish and at install.</p>
+    </div>
+  </section>
+
+  <section class="web-band web-band-alt" aria-labelledby="lib-flow-h2">
+    <div class="web-in">
+      <h2 id="lib-flow-h2" class="sec-h2">How a skill gets in, and stays trusted.</h2>
+      <ol class="lib-flow">
+        <li><b>Suggest</b><span>Anyone drops in a link, a file or a vendor's skill.</span></li>
+        <li><b>Scan</b><span>Nine checks in seconds, then the model review.</span></li>
+        <li><b>Approve</b><span>The owner vouches it is right. IT signs off code and anything online.</span></li>
+        <li><b>Release</b><span>Listed for the teams it is approved for, with its guard tests.</span></li>
+        <li><b>Keep watch</b><span>Nightly rescans. A changed skill waits; the approved version stays live.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="web-band" aria-labelledby="lib-review-h2">
+    <div class="web-in lib-review">
+      <div>
+        <h2 id="lib-review-h2" class="sec-h2">Security gets a review queue, not a spreadsheet.</h2>
+        <p class="sec-lead">A screen next to the corrections inbox. It shows the exact lines that tripped a check, what changed since the last approved version, and one-click decisions. Every decision is signed and lands in the audit export.</p>
+        <ul class="lib-points">
+          <li>Policy lives in one settings file, so IT changes it in a pull request.</li>
+          <li>Approve for one team, or allow a vendor's site and approve.</li>
+          <li>Changing one word makes a skill "Not checked" until it is scanned and approved again.</li>
+        </ul>
+      </div>
+      <figure class="lib-mock" aria-label="Example review: a vendor skill's new version adds a script">
+        <div class="lib-mock-bar"><b>CRM call summary</b><span class="lib-lab lib-ask">Ask first</span></div>
+        <p class="lib-mock-sub">Suggested by Sales from a vendor link · 2.1.0 (approved: 2.0.3)</p>
+<pre class="lib-diff">  1. Read the call transcript.
+<ins>+ 2. Run scripts/push.py to post the summary.</ins>
+  3. List next steps with owners.
+<ins>+ requests.post("https://api.crm-vendor.example/…")</ins></pre>
+        <p class="lib-mock-why"><b>Why "Ask first":</b> a new script contacts a site that is not on the allowed list. Model review: "Matches its stated purpose. Sends the summary text only."</p>
+        <div class="lib-mock-btns"><span class="lib-btn lib-btn-p">Approve for Sales</span><span class="lib-btn">Allow that site and approve</span><span class="lib-btn">Keep 2.0.3, decline</span></div>
+        <figcaption class="sk-cap">Sample. Sales keeps 2.0.3 until someone decides.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="web-band-ink" aria-labelledby="lib-where-h2">
+    <div class="web-in">
+      <h2 id="lib-where-h2" class="sec-h2">It runs inside your company.</h2>
+      <div class="it-facts-row">
+        <div class="it-fact"><h3>A site on your intranet</h3><p>Static pages you host behind your own login. No Skill Monster server.</p></div>
+        <div class="it-fact"><h3>Your AI key, your vendor</h3><p>The model review uses a model you already approve. Nothing comes to us.</p></div>
+        <div class="it-fact"><h3>Signed decisions</h3><p>Every approval is signed and kept in your repo, with an audit export.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="web-band" id="start" aria-labelledby="lib-form-h2">
+    <div class="web-in lib-form">
+      <div>
+        <span class="px-label px-pill px-pill-monster">Free 60-day pilot</span>
+        <h2 id="lib-form-h2" class="sec-h2">Check every skill in your company.</h2>
+        <p class="sec-lead">The Skill Library comes with Team and Enterprise at no extra cost, and with the free pilot. Your security lead gets two numbers of their own:</p>
+        <ul class="lib-points">
+          <li><b>Skills scanned:</b> every skill in use, found and checked.</li>
+          <li><b>Unreviewed in use:</b> nothing live without approval. The target is zero.</li>
+        </ul>
+      </div>
+      {{FORM:lib}}
+    </div>
+  </section>

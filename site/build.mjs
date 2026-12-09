@@ -25,6 +25,10 @@ const ASSET_BODY = {
   'v5.css': [fontsCss, srcFile('v5.css'), srcFile('header.css')].join('\n'),
   'site.js': srcFile('site.js'),
   'v5.js': srcFile('v5.js'),
+  // The free checker: the same rules file and browser engine the CLI and the Skill Library use.
+  'scan.js': fs.readFileSync(path.join(repo, 'desk-ui/scan.js'), 'utf8'),
+  'scan-rules.js': `window.SKILL_RULES=${JSON.stringify(JSON.parse(fs.readFileSync(path.join(repo, 'src/core/scan-rules.json'), 'utf8')).rules)};window.SKILL_POLICY={};\n`,
+  'check.js': srcFile('check.js'),
 };
 const asset = name => `/assets/${name}?v=${crypto.createHash('sha256').update(ASSET_BODY[name]).digest('hex').slice(0, 10)}`;
 
@@ -344,9 +348,27 @@ const V5 = {
   pilot: { path: '/pilot/', title: 'Start a free 60-day pilot', description: 'Run Skill Monster inside your company for 60 days, free, against success criteria and a price you agree on day 0. Counts-only day-45 report. Walk away and keep everything you built.' },
   'use-cases': { path: '/use-cases/', title: 'Use cases', description: 'Where your company\'s AI is confidently wrong today: metrics, support, pricing, security questionnaires, people policies, and the rulebooks AI agents follow. Each comes with a ready-made starter, so a free 60-day pilot is live in week 1.' },
   'pattern-migration': { path: '/patterns/sql-migration/', title: 'AI-run data migration · Use cases', description: 'Teams use AI agents to migrate hundreds of data jobs. Skill Monster makes sure every fix to the rulebook the AI follows is approved, tested on every model and recorded, so later work cannot quietly break earlier work. An illustrative pattern.', wrap: 'cs-page' },
+  library: { path: '/library/', title: 'Skill Library', description: 'Know every skill your AI uses and check it before anyone installs it: one catalogue for every assistant, a plain label on every skill, nine security checks, owner and IT approvals, nightly rescans. Runs inside your company. Included with Team and Enterprise.' },
+  check: { path: '/check/', title: 'Is this skill safe? Free skill checker', description: 'Paste an AI skill (SKILL.md and scripts) and check it for hidden instructions, data sent out, downloads, secrets and risky access. Runs in your browser; nothing is uploaded. Free.' },
   pricing: { path: '/pricing/', title: 'Pricing', description: `Skill Monster pricing: a free open-source core, Team at ${listPrice('team')} a year for up to 100 people, Enterprise from ${listPrice('enterprise')} a year. Every company starts with a free 60-day pilot.` },
 };
 const v5Src = f => fs.readFileSync(path.join(here, 'src/v5', f), 'utf8');
+
+// The Skill Library's label card, on the home band and the /library/ hero. Sample content.
+const LIB_CARD = `<figure class="lib-card" aria-label="Sample skill label">
+  <div class="lib-card-top"><span class="lib-lab lib-safe">Safe to use</span><span class="px-label px-pill sk-sample">Sample</span></div>
+  <h3>Meeting notes to actions</h3>
+  <p class="lib-card-sub">Owner: Operations · version 1.4.0</p>
+  <dl class="lib-facts">
+    <div><dt>Hidden instructions</dt><dd>None found</dd></div>
+    <div><dt>Sends your data anywhere</dt><dd>No</dd></div>
+    <div><dt>Runs programs on your computer</dt><dd>No</dd></div>
+    <div><dt>Does what it says</dt><dd>Yes, checked by review</dd></div>
+    <div><dt>Correct answers on Claude, GPT, Gemini</dt><dd>6 of 6 tests</dd></div>
+    <div><dt>Approved by</dt><dd>Owner and IT</dd></div>
+  </dl>
+  <div class="lib-card-get"><span class="lib-btn lib-btn-p">Get</span><span class="lib-card-note">Claude · ChatGPT · Copilot</span></div>
+</figure>`;
 
 // Prices are shown in US dollars. Each one is a button with a tooltip giving rough euro and pound
 // amounts, so it opens on hover, on tap and from the keyboard. Rates live in config.fx.
@@ -364,7 +386,7 @@ function priceTip(key) {
 const pilotForm = key => v5Src('form.html').replaceAll('{{K}}', key).replaceAll('{{EMAIL}}', esc(config.contactEmail));
 
 function v5Page(id, { meta = V5[id], src = v5Src(`${id}.html`), navId = id } = {}) {
-  let body = src.replace(/\{\{(UC_\w+)\}\}/g, (_, k) => UC_TOKENS[k]()).replace(/\{\{FORM:(\w+)\}\}/g, (_, k) => pilotForm(k)).replace(/\{\{PRICE:(\w+)\}\}/g, (_, k) => priceTip(k)).replaceAll('pilot@skillmonster.ai', esc(config.contactEmail));
+  let body = src.replaceAll('{{LIB_CARD}}', LIB_CARD).replace(/\{\{(UC_\w+)\}\}/g, (_, k) => UC_TOKENS[k]()).replace(/\{\{FORM:(\w+)\}\}/g, (_, k) => pilotForm(k)).replace(/\{\{PRICE:(\w+)\}\}/g, (_, k) => priceTip(k)).replaceAll('pilot@skillmonster.ai', esc(config.contactEmail));
   // Pages without the form on them send every pilot button to the form on /pilot/.
   const hasForm = body.includes('id="start"');
   if (!hasForm) body = body.replaceAll('href="#start"', 'href="/pilot/#start"');
@@ -387,7 +409,7 @@ function v5Page(id, { meta = V5[id], src = v5Src(`${id}.html`), navId = id } = {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('v5.css')}">
-<script src="${asset('v5.js')}" defer></script>
+<script src="${asset('v5.js')}" defer></script>${id === 'check' ? `\n<script src="${asset('scan-rules.js')}" defer></script>\n<script src="${asset('scan.js')}" defer></script>\n<script src="${asset('check.js')}" defer></script>` : ''}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -399,7 +421,7 @@ ${body}
 <footer class="web-foot">
 <div class="web-foot-in">
 <div class="web-foot-links">
-<a href="/">Overview</a><a href="/use-cases/">Use cases</a><a href="/pilot/">Pilot</a><a href="/pricing/">Pricing</a><a href="/it-review/">IT review</a><a href="/install/">Get started</a><a href="/about/">About and contact</a><a href="/privacy/">Privacy</a>${source}
+<a href="/">Overview</a><a href="/use-cases/">Use cases</a><a href="/pilot/">Pilot</a><a href="/pricing/">Pricing</a><a href="/it-review/">IT review</a><a href="/library/">Skill Library</a><a href="/check/">Is this skill safe?</a><a href="/install/">Get started</a><a href="/about/">About and contact</a><a href="/privacy/">Privacy</a>${source}
 <span class="t-dim">Open-source core (Apache-2.0) · No cookies or tracking</span>
 </div>
 <span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-16"><use href="#m-full"/></svg></span>
@@ -941,6 +963,8 @@ const pages = {
   'it-review/index.html': itReview(),
   'pricing/index.html': v5Page('pricing'),
   'pilot/index.html': v5Page('pilot'),
+  'library/index.html': v5Page('library'),
+  'check/index.html': v5Page('check'),
   'use-cases/index.html': v5Page('use-cases'),
   'install/index.html': install(),
   'starters/index.html': startersIndex(),

@@ -18,6 +18,11 @@ async function refresh() {
   $('#c-inbox').textContent = state.open || '';
   $('#c-skills').textContent = state.skills.length || '';
   $('#c-releases').textContent = state.releases || '';
+  for (const p of state.pages || []) {
+    let a = document.querySelector(`nav a[data-k="${p.key}"]`);
+    if (!a) { a = document.createElement('a'); a.href = `#/${p.key}`; a.dataset.k = p.key; $('#links').insertBefore(a, $('#links a[data-k="settings"]')); }
+    a.innerHTML = `${esc(p.label)} <span class="count">${p.count || ''}</span>`;
+  }
   const rungText = state.rung === 0 ? 'Runs on this laptop. Nothing leaves it.' : state.rung === 2 ? `Company server · signed in as ${esc(state.user)}` : `Rung ${state.rung} · in your repo`;
   $('#status').innerHTML = `<b><span class="dot ok"></span>In your repo only</b>${rungText}<br>Monthly count: ${state.sharing.monthly_count ? 'on' : 'off'}.`;
 }
@@ -174,6 +179,7 @@ async function route() {
     else if (view === 'skill') await skill(arg);
     else if (view === 'releases') await releases();
     else if (view === 'settings') settings();
+    else if ((state.pages || []).some(p => p.key === view)) { const mod = await import(`/ext/${view}.js`); await mod.render({ main: $('#main'), api, esc, toast, arg, refresh }); }
     else await inbox(arg);
   } catch (e) { $('#main').innerHTML = `<div class="pad"><div class="err">${esc(e.message)}</div></div>`; }
   $('#main').focus();

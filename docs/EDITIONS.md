@@ -8,11 +8,14 @@ Skill Monster has a free open-source core and a paid edition for companies.
 | Licence | Apache-2.0 | Commercial licence key | Commercial licence key and contract |
 | CLI, assistant connector (MCP), starters, local Desk | ✓ | ✓ | ✓ |
 | Guard tests on every model, signed releases, corrections and receipts | ✓ | ✓ | ✓ |
+| Rule scan of any skill (`skill-monster scan`), in the CLI and pull requests | ✓ | ✓ | ✓ |
+| Skill Library: catalogue with labels and Get, owner and IT approvals, model review on your key, nightly rescans | | ✓ | ✓ |
 | Strict privacy mode, for privacy laws (GDPR, CCPA and others) and works councils | | ✓ | ✓ |
 | Pilot and quarterly reports against agreed goals | Report only | ✓ | ✓ |
 | Smart sorting of incoming corrections | | ✓ | ✓ |
 | Slack and Microsoft Teams apps | | ✓ | ✓ |
 | Support | Community | Email, next business day | Named contact, 99.5% uptime SLA on hosting |
+| Hosted Skill Library with SSO; sandbox run of skills (later) | | | ✓ |
 | SSO and user sync, audit log export, managed hosting in a US or EU region | | | ✓ |
 | Data processing agreement, security questionnaire done for you, IP indemnity | | | ✓ |
 

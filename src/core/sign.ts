@@ -85,3 +85,19 @@ export function verifyRecord(ws: Workspace, rec: ReleaseRecord): { ok: boolean; 
   const ok = crypto.verify(null, Buffer.from(canonical(body)), crypto.createPublicKey(fs.readFileSync(f)), Buffer.from(signature, 'base64'));
   return { ok, reason: ok ? 'Signature valid' : 'Signature does not match: the record or its files were changed after signing' };
 }
+
+/** Signs any record (an approval, a decision) with the workspace key. Adds key_id and signature. */
+export function signObject<T extends object>(ws: Workspace, obj: T): T & { key_id: string; signature: string } {
+  const { keyId } = ensureKey(ws);
+  const key = loadPrivate(keyId, ws)!;
+  const body = { ...obj, key_id: keyId } as T & { key_id: string };
+  return { ...body, signature: crypto.sign(null, Buffer.from(canonical(body)), key).toString('base64') };
+}
+
+export function verifyObject(ws: Workspace, obj: { key_id?: string; signature?: string }): boolean {
+  if (!obj.key_id || !obj.signature) return false;
+  const f = ws.records('keys', `${obj.key_id}.pub`);
+  if (!fs.existsSync(f)) return false;
+  const { signature, ...body } = obj;
+  return crypto.verify(null, Buffer.from(canonical(body)), crypto.createPublicKey(fs.readFileSync(f)), Buffer.from(signature, 'base64'));
+}

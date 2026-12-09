@@ -1,0 +1,43 @@
+<section class="web-band hero-band web-band-compact" aria-labelledby="chk-h1">
+    <div class="web-in">
+      <span class="px-label px-pill">Free checker</span>
+      <h1 id="chk-h1" class="hero-h1 chk-h1">Is this skill safe?</h1>
+      <p class="sec-lead">Paste a skill, or open a SKILL.md and its scripts. The check runs in your browser: nothing is uploaded. A colleague's skill, one from the internet or a vendor's all get the same treatment.</p>
+    </div>
+  </section>
+
+  <section class="web-band chk-band" aria-label="Checker">
+    <div class="web-in chk-grid">
+      <div class="chk-in">
+        <div class="chk-tools">
+          <button class="brutal-btn brutal-btn-sec btn-sm" type="button" data-sample="risky">Load risky sample</button>
+          <button class="brutal-btn brutal-btn-sec btn-sm" type="button" data-sample="clean">Load clean sample</button>
+          <label class="brutal-btn brutal-btn-sec btn-sm chk-file">Open files<input id="chk-file" type="file" multiple accept=".md,.txt,.py,.sh,.js,.mjs,.ts,.ps1,.json,.yaml,.yml,.toml"></label>
+        </div>
+        <label class="sr-only" for="chk-src">Skill text</label>
+        <textarea id="chk-src" spellcheck="false" placeholder="Paste a SKILL.md here, or drop files onto this box"></textarea>
+        <p class="lib-note">To check several files at once, drop them together, or paste them with a line like <code>=== scripts/run.py ===</code> before each.</p>
+      </div>
+      <div id="chk-res" class="chk-res" aria-live="polite"><p class="chk-empty">Paste a skill, open a file or load a sample.</p></div>
+    </div>
+  </section>
+
+  <section class="web-band web-band-alt web-band-compact" aria-labelledby="chk-what-h2">
+    <div class="web-in">
+      <h2 id="chk-what-h2" class="sec-h2">What this checks, and what it does not.</h2>
+      <p class="sec-lead">Rules for hidden instructions, data sent out, scripts, downloads, secrets, the access a skill asks for, and passwords or personal data inside. The same rules as <code>npx skill-monster scan</code>, which also checks package files and bundled programs. A rule check lowers risk; it does not prove a skill is safe.</p>
+    </div>
+  </section>
+
+  <section class="web-band" aria-labelledby="chk-cta-h2">
+    <div class="web-in lib-cta">
+      <div>
+        <h2 id="chk-cta-h2" class="sec-h2">Check every skill in your company.</h2>
+        <p class="sec-lead">The Skill Library adds a model review on your own AI key, owner and IT approvals, nightly rescans and a catalogue anyone can use. It comes with the free 60-day pilot.</p>
+      </div>
+      <div class="lib-ctas">
+        <a class="brutal-btn" href="/pilot/?interest=library#start">Start free pilot</a>
+        <a class="brutal-btn brutal-btn-sec" href="/library/">See the Skill Library</a>
+      </div>
+    </div>
+  </section>
