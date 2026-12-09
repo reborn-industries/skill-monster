@@ -22,7 +22,7 @@ const fontsCss = fs.readFileSync(path.join(repo, 'desk-ui/fonts.css'), 'utf8').r
 const srcFile = f => fs.readFileSync(path.join(here, 'src', f), 'utf8');
 const ASSET_BODY = {
   'site.css': [fontsCss, ...['design.css', 'site.css', 'pages.css', 'header.css'].map(srcFile)].join('\n'),
-  'v5.css': [fontsCss, srcFile('v5.css'), srcFile('header.css')].join('\n'),
+  'v5.css': [fontsCss, srcFile('v5.css'), srcFile('story.css'), srcFile('header.css')].join('\n'),
   'site.js': srcFile('site.js'),
   'v5.js': srcFile('v5.js'),
   // The free checker: the same rules file and browser engine the CLI and the Skill Library use.
@@ -67,7 +67,9 @@ ${chat ? `<div class="start-term-row start-chat"><span class="start-prompt">Or, 
 }
 
 // ---------- layout ----------
-const NAV = [['/use-cases/', 'Use cases'], ['/library/', 'Skill Library'], ['/pilot/', 'Pilot'], ['/pricing/', 'Pricing'], ['/it-review/', 'IT review'], ['/install/', 'Get started']];
+// Nav follows the story: where your AI is wrong (use cases, each with a starter) → where every skill lives
+// (the Skill Library) → the pilot. IT review sits on the Library page and in the footer.
+const NAV = [['/use-cases/', 'Use cases'], ['/library/', 'Skill Library'], ['/pilot/', 'Pilot'], ['/pricing/', 'Pricing'], ['/install/', 'Get started']];
 
 // One header for every page, so the nav doesn't jump between the v5 pages (overview, pilot, pricing,
 // use cases) and the rest. On phones the links fold into a menu button that site.js / v5.js reveal;
@@ -135,7 +137,7 @@ ${body}
 <footer class="web-foot">
 <div class="web-foot-in">
 <div class="web-foot-links">
-<a href="/use-cases/">Use cases</a><a href="/pricing/">Pricing</a><a href="/pilot/">Start a pilot</a><a href="/install/">Get started</a><a href="/starters/">Starter skills</a><a href="/it-review/">IT review</a><a href="/skills/metric-definitions/">Sample public page</a><a href="/about/">About and contact</a><a href="/privacy/">Privacy</a>${source}
+<a href="/use-cases/">Use cases</a><a href="/starters/">Starter skills</a><a href="/library/">Skill Library</a><a href="/check/">Free check</a><a href="/pilot/">Start a pilot</a><a href="/pricing/">Pricing</a><a href="/it-review/">IT review</a><a href="/install/">Get started</a><a href="/skills/metric-definitions/">Sample public page</a><a href="/about/">About and contact</a><a href="/privacy/">Privacy</a>${source}
 <span class="mono t-dim">${esc(note ?? 'Open-source core (Apache-2.0) · No cookies or tracking scripts')}</span>
 </div>
 ${full ? `<span class="flex-row">${tile('full')}<span class="px-label t-m">FULL</span></span>` : ''}
@@ -354,27 +356,34 @@ const V5 = {
 };
 const v5Src = f => fs.readFileSync(path.join(here, 'src/v5', f), 'utf8');
 
-// The Skill Library's label card, on the home band and the /library/ hero. Sample content.
-const LIB_CARD = `<figure class="lib-card" aria-label="Sample skill label">
+// Skill Library label cards. Both show a ready-made starter, so the same skills recur across the overview,
+// the use cases and the Library. Sample content. The per-model row is the vendor-neutral beat: every model is
+// tested on the company's own keys, and a model that fails stays on the last version it passed.
+const LIB_CARD = `<figure class="lib-card" aria-label="Sample skill label for Security questionnaire answers">
   <div class="lib-card-top"><span class="lib-lab lib-safe">Safe to use</span><span class="px-label px-pill sk-sample">Sample</span></div>
-  <h3>Meeting notes to actions</h3>
-  <p class="lib-card-sub">Owner: Operations · version 1.4.0</p>
+  <h3><a href="/starters/security-questionnaire-answers/">Security questionnaire answers</a></h3>
+  <p class="lib-card-sub">Owner: Security / GRC · v1.2.0</p>
   <dl class="lib-facts">
     <div><dt>Hidden instructions</dt><dd>None found</dd></div>
-    <div><dt>Sends your data anywhere</dt><dd>No</dd></div>
-    <div><dt>Runs programs on your computer</dt><dd>No</dd></div>
-    <div><dt>Does what it says</dt><dd>Yes, checked by review</dd></div>
-    <div><dt>Correct answers on Claude, GPT, Gemini</dt><dd>6 of 6 tests</dd></div>
+    <div><dt>Sends data out</dt><dd>No</dd></div>
+    <div><dt>Runs programs</dt><dd>No</dd></div>
+    <div class="lib-facts-stack"><dt>Guard tests</dt><dd class="lib-models"><span>Claude 5/5</span><span>GPT 5/5</span><span>Gemini 5/5</span></dd></div>
     <div><dt>Approved by</dt><dd>Owner and IT</dd></div>
   </dl>
-  <div class="lib-card-get"><span class="lib-btn lib-btn-p">Get</span><span class="lib-card-note">Claude · ChatGPT · Copilot</span></div>
+  <div class="lib-card-get"><span class="lib-btn lib-btn-p">Get</span><span class="lib-card-note">Claude · ChatGPT · Copilot · Gemini</span></div>
 </figure>`;
 
-// Shorter label for the overview: the four answers a sponsor or IT lead looks for first.
-const LIB_CARD_SM = LIB_CARD
-  .replace('class="lib-card"', 'class="lib-card lib-card-sm"')
-  .replace(/\s*<div><dt>Does what it says<\/dt>.*?<\/div>/, '')
-  .replace(/\s*<div><dt>Correct answers.*?<\/div>/, '');
+// The overview's IT band: the same label, shorter, showing a model held on the version it passed.
+const LIB_CARD_SM = `<figure class="lib-card lib-card-sm" aria-label="Sample skill label for Customer support answers">
+  <div class="lib-card-top"><span class="lib-lab lib-safe">Safe to use</span><span class="px-label px-pill sk-sample">Sample</span></div>
+  <h3>Customer support answers</h3>
+  <p class="lib-card-sub">Owner: Support ops · v1.4.0</p>
+  <dl class="lib-facts">
+    <div class="lib-facts-stack"><dt>Guard tests</dt><dd class="lib-models"><span>Claude 5/5</span><span>GPT 5/5</span><span class="lib-hold">Gemini on v1.3.2</span></dd></div>
+  </dl>
+  <p class="lib-hold-note">Gemini stays on the version it passed.</p>
+  <div class="lib-card-get"><span class="lib-btn lib-btn-p">Get</span><span class="lib-card-note">Claude · ChatGPT · Copilot · Gemini</span></div>
+</figure>`;
 
 // Prices are shown in US dollars. Each one is a button with a tooltip giving rough euro and pound
 // amounts, so it opens on hover, on tap and from the keyboard. Rates live in config.fx.
@@ -427,7 +436,7 @@ ${body}
 <footer class="web-foot">
 <div class="web-foot-in">
 <div class="web-foot-links">
-<a href="/">Overview</a><a href="/use-cases/">Use cases</a><a href="/pilot/">Pilot</a><a href="/pricing/">Pricing</a><a href="/it-review/">IT review</a><a href="/library/">Skill Library</a><a href="/check/">Is this skill safe?</a><a href="/install/">Get started</a><a href="/about/">About and contact</a><a href="/privacy/">Privacy</a>${source}
+<a href="/">Overview</a><a href="/use-cases/">Use cases</a><a href="/library/">Skill Library</a><a href="/check/">Free check</a><a href="/pilot/">Pilot</a><a href="/pricing/">Pricing</a><a href="/it-review/">IT review</a><a href="/install/">Get started</a><a href="/about/">About and contact</a><a href="/privacy/">Privacy</a>${source}
 <span class="t-dim">Open-source core (Apache-2.0) · No cookies or tracking</span>
 </div>
 <span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-16"><use href="#m-full"/></svg></span>
@@ -745,7 +754,6 @@ const UC_TOKENS = {
           <div class="uc-row-meta"><span class="uc-owner">${esc(u.owner)}</span><span class="uc-row-cost">${esc(u.cost)}</span></div>
           <div class="uc-row-actions">
             <a class="uc-row-go" href="${ucHref(u)}">Starter →</a>
-            <a class="uc-row-pilot" href="#start">Pilot this</a>
           </div>
         </div>`).join('\n'),
   UC_AGENTS: () => USE_CASES.filter(u => u.group === 'agents').map((u, i) => {
@@ -834,6 +842,15 @@ ${f.wrong ? `      <div class="uc-frame-bar">
           <span class="uc-frame-sub">${esc(f.costSub)}</span>
         </div>
       </div>` : ''}
+      <div class="st-lib-strip" aria-label="Sample Skill Library label for this starter">
+        <div class="st-lib-left">
+          <span class="px-label">In your Skill Library</span>
+          <span class="lib-lab lib-safe">Safe to use</span>
+          <span class="px-label px-pill sk-sample">Sample</span>
+          <div class="st-lib-facts"><span>Owner: ${esc(s.curator_hint ?? 'the team lead')}</span><span>${s.tests.length} guard tests on Claude, GPT, Gemini</span></div>
+        </div>
+        <a class="st-lib-link" href="/library/">See the Skill Library →</a>
+      </div>
       <div class="hero-cta-row">
         <a class="brutal-btn" href="#start">Run this in your 60-day pilot</a>
         <a class="brutal-btn brutal-btn-sec" href="#starter-kit">For engineers: starter setup ↓</a>
