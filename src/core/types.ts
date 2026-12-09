@@ -55,6 +55,26 @@ export interface WorkspaceConfig {
   privacy?: { mode: 'standard' | 'strict' };
   /** A pilot's dates and the success criteria both sides agreed in writing. Read by "pilot report". */
   pilot?: PilotConfig;
+  /** The Skill Library's policy. The free rule scan reads allowed_sites and block_on; the paid edition reads the rest. */
+  registry?: RegistryConfig;
+}
+
+export interface RegistryConfig {
+  /** Sites skills may contact without asking first, e.g. [acme.com, "*.acme.internal"]. */
+  allowed_sites?: string[];
+  /** Checks whose "Ask first" findings block instead, e.g. [sends-data]. Blocking rules always block. */
+  block_on?: string[];
+  /** Paid edition: who must approve skills that run code, or go online. Default "security". */
+  code_needs?: string;
+  online_needs?: string;
+  /** Paid edition: model name (from models:) used for the model review, on your own key. */
+  model_review?: string;
+  /** Paid edition: "nightly" or "off". */
+  rescan?: 'nightly' | 'off';
+  /** Paid edition: Library site title and the assistants people choose from. */
+  title?: string;
+  assistants?: string[];
+  [key: string]: unknown;
 }
 
 export interface PilotConfig {
@@ -63,6 +83,10 @@ export interface PilotConfig {
   /** Length in days. Default 60. */
   days?: number;
   criteria: {
+    /** Skills the Skill Library has scanned (skill-monster scan). */
+    skills_scanned?: number;
+    /** Live skills whose current content has no security approval (paid edition approvals). */
+    unreviewed_in_use?: number;
     /** Skills with a release that at least one model passes. */
     skills_live?: number;
     /** People the skills reach, summed from audience:. */

@@ -20,6 +20,7 @@ import { activateLicense, licenseStatus, editionName, LICENSE_FILE } from '../co
 import { privacyWarning } from '../core/privacy.js';
 import { buildPilotReport, pilotMarkdown, DEFAULT_CRITERIA } from '../core/pilot.js';
 import { loadExtension, type Extension } from '../core/extension.js';
+import { scanTargets, printScan } from './scan.js';
 import type { ModelResult, ReleaseRecord } from '../core/types.js';
 
 import { VERSION, versionLine } from '../core/version.js';
@@ -36,7 +37,7 @@ const { values: o, positionals: pos } = parseArgs({
     section: { type: 'string' }, old: { type: 'string' }, new: { type: 'string' }, test: { type: 'string' }, expect: { type: 'string' }, exclude: { type: 'string' },
     reason: { type: 'string' }, post: { type: 'boolean' }, format: { type: 'string' }, out: { type: 'string' }, port: { type: 'string' },
     date: { type: 'string' }, 'no-release': { type: 'boolean' }, file: { type: 'string' }, dir: { type: 'string' }, 'keys-dir': { type: 'string' }, 'emit-prompts': { type: 'string' }, 'no-git': { type: 'boolean' }, 'dry-run': { type: 'boolean' }, wiki: { type: 'string' }, names: { type: 'boolean' },
-    check: { type: 'string' }, golden: { type: 'string' }, 'test-file': { type: 'string' }, code: { type: 'boolean' }, junit: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
+    check: { type: 'string' }, golden: { type: 'string' }, 'test-file': { type: 'string' }, code: { type: 'boolean' }, junit: { type: 'string' }, json: { type: 'boolean' }, sarif: { type: 'string' }, allow: { type: 'string' }, 'fail-on': { type: 'string' }, help: { type: 'boolean', short: 'h' },
   },
 });
 const str = (k: string) => (typeof o[k] === 'string' ? (o[k] as string) : undefined);
@@ -95,6 +96,9 @@ ${c.hi('Start')}
   new <starter>            Hatch a starter: short interview, visible blanks, seeded guard tests, signed 0.1.0
 ${c.hi('Every day')}
   check [skill]            Free check-up: passwords, personal data, versions, owner
+  scan [skill|path…]       "Is this skill safe?" Rule scan of any skill, yours or downloaded: hidden instructions,
+                           data sent out, programs, downloads, secrets, access, packages. Offline.
+                           [--json] [--sarif f.sarif] [--allow acme.com,*.acme.internal] [--fail-on ask|block]
   test [skill] [--out f.md] [--junit f.xml] Run guard tests on every configured model (your keys)
   test <skill> --emit-prompts f.yaml   Write the questions for answering elsewhere (no keys)
   test <skill> --emit-prompts dir/     The same, one file per test (answers saved as test-NN.answer.md)
@@ -143,6 +147,14 @@ function extensionHelp(ext?: Extension) {
 async function main() {
   if (!cmd || cmd === 'help' || o.help || cmd === '--help' || cmd === '-h') { console.log(HELP + extensionHelp(await extension())); return; }
   if (cmd === '--version' || cmd === '-v') { console.log(versionLine()); return; }
+
+  if (cmd === 'scan') {
+    const reports = await scanTargets(pos, { allow: str('allow'), sarif: str('sarif'), version: VERSION });
+    if (o.json) console.log(JSON.stringify(reports, null, 2)); else printScan(reports);
+    const failOn = str('fail-on') ?? 'block';
+    if (reports.some(r => r.label === 'block' || (failOn === 'ask' && r.label === 'ask'))) process.exitCode = 1;
+    return;
+  }
 
   if (cmd === 'init') {
     const dir = path.resolve(pos[0] ?? '.');

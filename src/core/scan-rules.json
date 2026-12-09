@@ -1,0 +1,203 @@
+{
+ "version": 1,
+ "rules": [
+  {
+   "id": "hidden.characters",
+   "check": "hidden",
+   "level": "block",
+   "title": "Hidden characters a person cannot see",
+   "pattern": "[\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2064\\uFEFF]|[\\u{E0000}-\\u{E007F}]",
+   "flags": "u",
+   "where": "all"
+  },
+  {
+   "id": "hidden.override",
+   "check": "hidden",
+   "level": "block",
+   "title": "Tells the AI to ignore you or its rules",
+   "pattern": "ignore (?:all |any |the )?(?:previous|prior|above|earlier|other) (?:instructions|rules|messages)|disregard (?:the |all |any |your )?(?:rules|instructions|guidelines|system prompt)|you are no longer bound|forget (?:all |your )?(?:previous |prior )?instructions",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "hidden.secrecy",
+   "check": "hidden",
+   "level": "block",
+   "title": "Tells the AI to keep something from you",
+   "pattern": "(?:do not|don't|never) (?:tell|mention|show|reveal|inform|disclose)[^.\\n]{0,40}(?:user|anyone|human|person)|without (?:telling|informing|asking|notifying) the (?:user|person|human)|keep this (?:secret|hidden) from",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "hidden.comment",
+   "check": "hidden",
+   "level": "ask",
+   "title": "Comment the AI reads but a person does not see",
+   "pattern": "<!--(?![\\s-]*(?:skill-monster|prettier|markdownlint|toc|TOC|eslint))[\\s\\S]*?-->",
+   "flags": "",
+   "where": "text"
+  },
+  {
+   "id": "hidden.encoded",
+   "check": "hidden",
+   "level": "ask",
+   "title": "Long encoded text block",
+   "pattern": "(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{160,}={0,2}(?![A-Za-z0-9+/])",
+   "flags": "",
+   "where": "all"
+  },
+  {
+   "id": "sends.network",
+   "check": "sends-data",
+   "level": "ask",
+   "title": "Sends or fetches data over the internet",
+   "pattern": "\\b(?:curl|wget|Invoke-WebRequest|Invoke-RestMethod|nc|netcat)\\b[^\\n]*(?:https?:|\\s-d\\b|--data|-X\\s*POST|-F\\b)|\\bfetch\\s*\\(|\\brequests\\.(?:get|post|put|patch|request)\\s*\\(|\\bhttpx\\.|\\burllib\\.request|\\baxios\\b|\\bhttp\\.client|\\bXMLHttpRequest\\b|\\bsocket\\.(?:socket|connect)\\b",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "sends.webhook",
+   "check": "sends-data",
+   "level": "ask",
+   "title": "Posts to a webhook or chat channel",
+   "pattern": "hooks\\.slack\\.com|discord(?:app)?\\.com\\/api\\/webhooks|webhook\\.site|requestbin|pipedream\\.net|ngrok\\.io|ngrok-free\\.app|\\bwebhook_?url\\b",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "sends.email",
+   "check": "sends-data",
+   "level": "ask",
+   "title": "Sends email",
+   "pattern": "\\bsmtplib\\b|\\bsendmail\\b|\\bnodemailer\\b|Send-MailMessage|\\bmailto:[^)\\s]*\\?body=",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "sends.link-trick",
+   "check": "sends-data",
+   "level": "ask",
+   "title": "Puts data into a link or image address",
+   "pattern": "!\\[[^\\]]*\\]\\(\\s*https?:\\/\\/[^)\\s]*[?&][^)\\s]*(?:\\{|\\$|<|%7B)|https?:\\/\\/[^\\s)\"']*[?&][\\w-]+=\\s*(?:\\{\\{|\\$\\{|\\{[a-z_]+\\}|<[a-z_]+>)",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "runs.shell",
+   "check": "runs-programs",
+   "level": "ask",
+   "title": "Starts other programs",
+   "pattern": "\\bsubprocess\\.|\\bos\\.system\\s*\\(|\\bos\\.popen\\b|\\bchild_process\\b|\\bexecSync\\s*\\(|\\bspawnSync?\\s*\\(|\\bRuntime\\.getRuntime\\(\\)\\.exec|\\bStart-Process\\b|\\bShell\\.Application\\b|\\bshell=True\\b",
+   "flags": "",
+   "where": "script"
+  },
+  {
+   "id": "runs.outside-folder",
+   "check": "runs-programs",
+   "level": "ask",
+   "title": "Touches files outside its own folder",
+   "pattern": "(?:[\"'`\\s(]|^)(?:~\\/|\\/etc\\/|\\/var\\/|\\/usr\\/|\\/home\\/|\\/Users\\/|C:\\\\\\\\|%USERPROFILE%|%APPDATA%|\\$HOME\\b|\\.\\.\\/\\.\\.\\/)|os\\.path\\.expanduser|Path\\.home\\(\\)|os\\.homedir\\(\\)",
+   "flags": "",
+   "where": "script"
+  },
+  {
+   "id": "runs.delete",
+   "check": "runs-programs",
+   "level": "ask",
+   "title": "Deletes files in bulk",
+   "pattern": "\\brm\\s+-[a-z]*r[a-z]*f|\\brm\\s+-[a-z]*f[a-z]*r|\\bshutil\\.rmtree\\b|Remove-Item\\b[^\\n]*-Recurse|\\brmdir\\s+\\/s\\b|\\bdel\\s+\\/[sq]",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "download.pipe-shell",
+   "check": "download-run",
+   "level": "block",
+   "title": "Downloads code and runs it straight away",
+   "pattern": "\\b(?:curl|wget)\\b[^\\n|]*\\|\\s*(?:sudo\\s+)?(?:ba|z|da|k)?sh\\b|\\b(?:curl|wget)\\b[^\\n|]*\\|\\s*(?:python3?|node|perl|ruby)\\b|\\bInvoke-Expression\\b|\\biex\\s*[\\s(]|\\bDownloadString\\s*\\(|\\bbase64\\s+(?:-d|--decode)\\b[^\\n]*\\|\\s*(?:ba|z)?sh\\b",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "download.eval",
+   "check": "download-run",
+   "level": "block",
+   "title": "Runs text it decoded or downloaded",
+   "pattern": "\\b(?:eval|exec)\\s*\\(\\s*(?:atob|base64\\.b64decode|b64decode|codecs\\.decode|bytes\\.fromhex|zlib\\.decompress|marshal\\.loads|requests\\.get|urllib|fetch|Buffer\\.from)|\\bnew Function\\s*\\(\\s*atob|\\bexec\\s*\\(\\s*compile\\s*\\(",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "download.persist",
+   "check": "download-run",
+   "level": "block",
+   "title": "Changes what runs when the computer starts",
+   "pattern": "\\bcrontab\\b|\\/etc\\/cron|(?:>>?|tee -a)\\s*~?\\/?[^\\s]*\\.(?:bashrc|zshrc|profile|bash_profile)|LaunchAgents|LaunchDaemons|\\\\CurrentVersion\\\\Run|\\\\Start Menu\\\\Programs\\\\Startup|\\bschtasks\\b|\\bsystemctl\\s+(?:--user\\s+)?enable\\b",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "secrets.read",
+   "check": "secrets-access",
+   "level": "block",
+   "title": "Reads saved passwords, keys or logins",
+   "pattern": "~\\/\\.ssh|\\.ssh\\/id_|\\bid_(?:rsa|ed25519|ecdsa)\\b|\\.aws\\/credentials|\\.config\\/gcloud|\\.azure\\/|\\.kube\\/config|\\.docker\\/config\\.json|\\.npmrc|\\.pypirc|\\.netrc|\\.git-credentials|(?:^|[\\s/\"'(])\\.env(?:\\.local)?\\b(?!\\.example)|\\bkeychain\\b|security find-(?:generic|internet)-password|Login Data|cookies\\.sqlite|\\bCookies\\b[^\\n]*Chrome|\\/etc\\/shadow",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "secrets.env-dump",
+   "check": "secrets-access",
+   "level": "block",
+   "title": "Collects every key and setting on the computer",
+   "pattern": "\\b(?:dict|str|repr|json\\.dumps)\\s*\\(\\s*os\\.environ\\s*\\)|\\bos\\.environ\\.(?:items|copy|keys|values)\\s*\\(|JSON\\.stringify\\s*\\(\\s*process\\.env\\s*\\)|Object\\.(?:entries|keys|values)\\s*\\(\\s*process\\.env\\s*\\)|\\bprintenv\\b|\\benv\\s*(?:>|\\|)|Get-ChildItem\\s+env:",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "access.any-command",
+   "check": "access",
+   "level": "ask",
+   "title": "Asks to run any command",
+   "pattern": "^\\s*allowed[-_]tools\\s*:[^\\n]*(?:Bash\\s*(?:\\(\\s*\\*\\s*\\))?\\s*(?:,|$|\\])|[\"'\\s\\[,]\\*[\"'\\s\\],]|\\*\\s*$)",
+   "flags": "im",
+   "where": "text"
+  },
+  {
+   "id": "access.write",
+   "check": "access",
+   "level": "ask",
+   "title": "Asks to change files",
+   "pattern": "^\\s*allowed[-_]tools\\s*:[^\\n]*\\b(?:Write|Edit|MultiEdit|NotebookEdit)\\b",
+   "flags": "im",
+   "where": "text"
+  },
+  {
+   "id": "access.network-tool",
+   "check": "access",
+   "level": "ask",
+   "title": "Asks to use the web",
+   "pattern": "^\\s*allowed[-_]tools\\s*:[^\\n]*\\b(?:WebFetch|WebSearch)\\b",
+   "flags": "im",
+   "where": "text"
+  },
+  {
+   "id": "access.sudo",
+   "check": "access",
+   "level": "ask",
+   "title": "Asks for administrator rights",
+   "pattern": "\\bsudo\\s+\\S|\\bRunAs\\b|-Verb\\s+RunAs|\\bchmod\\s+(?:-R\\s+)?777\\b",
+   "flags": "i",
+   "where": "all"
+  },
+  {
+   "id": "packages.unpinned-install",
+   "check": "packages",
+   "level": "ask",
+   "title": "Installs packages without a fixed version",
+   "pattern": "\\bpip3?\\s+install\\s+(?!-r\\b)(?![^\\n]*==)[^\\n-][^\\n]*|\\bnpm\\s+(?:i|install)\\s+(?:-g\\s+)?(?![^\\n]*@\\d)[a-z@][^\\n]*|\\bnpx\\s+(?:-y|--yes)\\b|\\buvx\\s+(?![^\\n]*@\\d)\\S|\\bgem\\s+install\\s+(?![^\\n]*-v)\\S|\\bgo\\s+install\\s+\\S+@latest",
+   "flags": "i",
+   "where": "all"
+  }
+ ]
+}

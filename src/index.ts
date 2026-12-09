@@ -5,7 +5,10 @@ export { release, verifyRelease, servedVersion, listReleases, testSkill, Blocked
 export { previewCorrection, fileCorrection, listCorrections, getCorrection, saveCorrection, clusters, vote, approve, decline, receiptsFor, type CorrectionInput, type ApproveInput } from './core/corrections.js';
 export { checkSkill, scanFolder } from './core/checkup.js';
 export { loadSkill, loadTests, saveSkill, bumpVersion, findBlanks } from './core/skill.js';
-export { scrub } from './core/scrub.js';
+export { scrub, findSensitive } from './core/scrub.js';
+export { scanFiles, readSkillFiles, findSkillTargets, siteAllowed, toSarif, isScript, CHECKS, RULES, LABEL_WORDS, type ScanReport, type ScanFinding, type ScanFile, type ScanPolicy, type ScanLabel, type ScanLevel, type ScanCheck } from './core/scan.js';
+export { RULES_VERSION, contentHash, loadRecord, saveRecord, listRecords, recordScan, isReviewed, type RegistryRecord, type RegistryApproval } from './core/registry.js';
+export { exportSkill } from './core/export.js';
 export { openStore } from './stores/index.js';
 export { ask, type Chat } from './providers/index.js';
 export { licenseStatus, editionName, type Edition, type LicenseStatus, type LicensePayload } from './core/license.js';

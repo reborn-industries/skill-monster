@@ -9,6 +9,7 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  security-events: write   # for the scan results in the Security tab
 jobs:
   guard:
     runs-on: ubuntu-latest
@@ -19,6 +20,12 @@ jobs:
       - run: npm install -g skill-monster
       - name: Check-up (passwords, personal data, versions, owner)
         run: skill-monster check
+      - name: Is this skill safe? (rule scan, offline)
+        run: skill-monster scan --sarif skill-scan.sarif
+      - name: Show scan findings on the changed lines
+        if: always() && hashFiles('skill-scan.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: skill-scan.sarif, category: skill-monster-scan }
       - name: Guard tests on every model
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

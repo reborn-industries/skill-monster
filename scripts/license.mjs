@@ -5,7 +5,7 @@
 //       Creates the issuing key pair. The private key goes to ~/.config/skill-monster-issuer/
 //       (never into this repo). Paste the printed public key into ISSUER_KEYS in src/core/license.ts.
 //
-//   node scripts/license.mjs issue --org "trinamiX GmbH" --edition pilot --users 50 --days 60 [--id LIC-2026-001]
+//   node scripts/license.mjs issue --org "Example GmbH" --edition pilot --users 50 --days 60 [--id LIC-2026-001]
 //       Prints a key to send to the customer. Editions: pilot, team, enterprise.
 //       Set SKILL_MONSTER_ISSUER_KEY to a PEM file path to use a key stored elsewhere.
 import crypto from 'node:crypto';
