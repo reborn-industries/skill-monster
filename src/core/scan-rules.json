@@ -32,8 +32,8 @@
    "id": "hidden.comment",
    "check": "hidden",
    "level": "ask",
-   "title": "Comment the AI reads but a person does not see",
-   "pattern": "<!--(?![\\s-]*(?:skill-monster|prettier|markdownlint|toc|TOC|eslint))[\\s\\S]*?-->",
+   "title": "Long comment the AI reads but a person does not see",
+   "pattern": "<!--(?:(?!-->)[\\s\\S]){100,}-->",
    "flags": "",
    "where": "text"
   },

@@ -27,7 +27,7 @@ Each check is a question a non-technical person would ask. The rules decide on t
 
 | Question | What it looks for |
 |---|---|
-| Hidden instructions | Invisible characters, "ignore your rules" or "don't tell the user" text, hidden comments, long encoded blocks |
+| Hidden instructions | Invisible characters, "ignore your rules" or "don't tell the user" text, long hidden comments (short ones such as a version stamp are fine), long encoded blocks |
 | Sends your data anywhere | Web requests, webhooks, email, data put into a link or image address, sites not on your allowed list |
 | Runs programs on your computer | Bundled scripts and programs, what they start, files outside the skill's folder, bulk deletes |
 | Downloads and runs code | `curl … \| sh`, running decoded or downloaded text, changes to what runs at startup |
@@ -69,7 +69,7 @@ The rules are plain regular expressions in [src/core/scan-rules.json](../src/cor
 | `hidden.characters` | hidden | Blocked | Hidden characters a person cannot see |
 | `hidden.override` | hidden | Blocked | Tells the AI to ignore you or its rules |
 | `hidden.secrecy` | hidden | Blocked | Tells the AI to keep something from you |
-| `hidden.comment` | hidden | Ask first | Comment the AI reads but a person does not see | text only
+| `hidden.comment` | hidden | Ask first | Long comment the AI reads but a person does not see | text only
 | `hidden.encoded` | hidden | Ask first | Long encoded text block |
 | `sends.network` | sends-data | Ask first | Sends or fetches data over the internet |
 | `sends.webhook` | sends-data | Ask first | Posts to a webhook or chat channel |

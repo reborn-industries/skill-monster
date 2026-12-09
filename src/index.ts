@@ -9,6 +9,8 @@ export { scrub, findSensitive } from './core/scrub.js';
 export { scanFiles, readSkillFiles, findSkillTargets, siteAllowed, toSarif, isScript, CHECKS, RULES, LABEL_WORDS, type ScanReport, type ScanFinding, type ScanFile, type ScanPolicy, type ScanLabel, type ScanLevel, type ScanCheck } from './core/scan.js';
 export { RULES_VERSION, contentHash, loadRecord, saveRecord, listRecords, recordScan, isReviewed, type RegistryRecord, type RegistryApproval } from './core/registry.js';
 export { exportSkill } from './core/export.js';
+export { signObject, verifyObject, sha256 } from './core/sign.js';
+export { readReleasedBundle } from './core/release.js';
 export { openStore } from './stores/index.js';
 export { ask, type Chat } from './providers/index.js';
 export { licenseStatus, editionName, type Edition, type LicenseStatus, type LicensePayload } from './core/license.js';
