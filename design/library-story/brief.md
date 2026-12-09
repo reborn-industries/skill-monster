@@ -10,13 +10,17 @@ Owner ask (Kuhuk, 2026-12-09): "Website feels disjointed as skill library is ran
 ## The problem
 The Library shipped as a parallel feature: its own nav item, a "New · Skill Library" tag inside the IT band, and a /library/ page that talks only about scanning vendor skills. Starters and use cases never mention it, and it never mentions them or the correction loop. A visitor sees three products: fix wrong answers, starter kits, a security scanner.
 
+## Owner rule for this loop (Kuhuk, 2026-12-09)
+"Ok to overhaul existing parts but make sure to avoid redundancy and overly long sections that are hard to follow in a clear visual pattern."
+So: any existing section may be rewritten, merged or cut. Say each idea once across the whole site (no section repeating another's point, e.g. the loop, the label or the pilot terms told twice). Every section follows one clear visual pattern (a row of steps, a label, a short table), readable in a few seconds; no long text blocks, no stacks of cards that each need reading. Long detail goes behind an expander or onto its own page.
+
 ## The story (one object, two promises)
 Every skill your AI uses lives in **one Skill Library**. A skill gets in from a ready-made starter (use cases), from your own team, or from a vendor or the internet. Getting in, it is **checked** (nine safety checks, plain label, owner and IT approve). Once in, it **stays right**: anyone flags a wrong answer, the owner approves, it's tested on every model, everyone gets the fix. The Library label shows both promises: safe (checks) and right (guard tests passing on every model, owner, version).
 
 So: use cases = where your AI is wrong and which starter fixes it first → the starter is the first skill in your Library → the Library is where every skill, yours or a vendor's, is checked and kept right → pilot.
 
 ## Routes (one self-contained HTML file, hash routes, reuse v5.css classes and tokens so it ports; < 110 KB, hard cap 120 KB; build in parts if a single answer is cut off)
-1. **#home**: still 7 sections, still the same order of jobs, rendered <main> text ≤ 565 words (print the count in an HTML comment). Changes:
+1. **#home**: at most 7 sections (fewer is fine), existing sections may be overhauled or merged, rendered <main> text ≤ 565 words (print the count in an HTML comment). Changes:
    - Section 4 ("How a wrong answer gets eaten.") becomes the one lifecycle visual, e.g. "How a skill gets in, and stays right.": a short "gets in" row (Start from a starter, your team's or a vendor's → Checked: nine checks, a plain label → Approved: listed in your Skill Library) feeding the existing 4-step correction loop (Report → Approve → Test → Ship, monster tiles kept). The Library is visibly the hub between them, not a footnote. Links: Skill Library →, free check →.
    - Use-cases strip moves before that section (where is your AI wrong → here's how a skill gets in and stays right), and its closing line ties starters to the Library ("Each starts as a ready-made skill in your Library" or better).
    - IT band: drop the "New · Skill Library" tag. The third point reads as part of the same system (every skill checked before anyone uses it). Keep the small label card if it still earns its place; it should show a starter (e.g. a support or metrics skill) so the same skills appear across the page.
@@ -38,4 +42,5 @@ Brand, voice, palette, fonts, mascot, mobile/dark rules, hard fails from earlier
 5. **Navigation**: nav order follows the story; no orphan pages; starters and Library cross-link.
 6. **Visual craft and brand**: not vibe-coded; the lifecycle visual is clear at 1440 and 390.
 7. **Mobile (390) and dark**: no sideways scroll, no text under 12 px.
+8. **No redundancy, easy to follow**: each idea appears once; every section has one clear visual pattern and reads in a few seconds.
 Exit: every score ≥ 4, zero hard fails. Max 4 rounds.
