@@ -1,218 +1,165 @@
-<!-- 1. THIS IS MY PROBLEM -->
-  <section class="web-band hero-band" aria-labelledby="home-h1">
-    <div class="web-in">
-      <div class="hero-grid-2">
-        <div>
-          <span class="px-label px-pill px-pill-ink">Wrong answers have a natural predator.</span>
-          <h1 id="home-h1" class="hero-h1">Your AI is confidently wrong about your company. <span class="mark-hl">Skill Monster fixes it.</span></h1>
-          <p class="hero-lead">Stale knowledge repeats wrong answers to everyone. Prove the fix in 60 days.</p>
-          <div class="hero-cta-row">
-            <a class="brutal-btn" href="#start">Start free pilot</a>
-            <div class="cmd-block">
-              <span class="cmd-lbl">Try free core</span>
-              <div class="cmd-inline">
-                <span class="cmd-code"><span class="t-dim">$</span> npx skill-monster init</span>
-                <button class="cmd-copy-btn" type="button" data-copy="npx skill-monster init" aria-label="Copy npx skill-monster init">
-                  <svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg>
-                  <span>Copy</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+<!-- Overview: one story. Problem (hero) → what a skill is → where your AI is wrong (use cases, each with a ready-made starter) → how a skill gets in and stays right (the Skill Library is the hub between the check and the correction loop) → pilot → IT → form. Came out of design loop 7 (design/library-story/). -->
+<section class="web-band hero-band" aria-labelledby="home-h1">
+<div class="web-in">
+<div class="hero-grid-2">
+<div>
+<span class="px-label px-pill px-pill-ink">Wrong answers have a natural predator.</span>
+<h1 id="home-h1" class="hero-h1">Your AI is confidently wrong about your company. <span class="mark-hl">Skill Monster fixes it.</span></h1>
+<p class="hero-lead">Stale knowledge repeats wrong answers. Prove the fix in 60 days.</p>
+<div class="hero-cta-row">
+<a class="brutal-btn" href="#start">Start free pilot</a>
+<div class="cmd-block">
+<span class="cmd-lbl">Free core</span>
+<div class="cmd-inline">
+<span class="cmd-code"><span class="t-dim">$</span> npx skill-monster init</span>
+<button class="cmd-copy-btn" type="button" data-copy="npx skill-monster init" aria-label="Copy npx skill-monster init"><svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg><span>Copy</span></button>
+</div>
+</div>
+</div>
+</div>
+<figure class="hero-fig">
+<div class="mock-head">
+<span class="px-label px-pill sk-sample">Sample</span>
+<h2 class="mock-h">When your AI gets a number wrong.</h2>
+</div>
+<div class="bite-wrap">
+<div class="mock-frame bite-corner" aria-label="Sample AI answer showing stale rule v1.9.1 with $418,920 struck out and replaced by signed fix v1.9.2 with $404,660">
+<div class="mock-bar">
+<div class="mock-bar-left"><span class="mock-dot" aria-hidden="true"></span><span>ASSISTANT<span class="mock-skill"> · metric-definitions</span></span></div>
+<span class="px-label t-monster">WRONG RULE CAUGHT</span>
+</div>
+<div class="mock-body">
+<div class="chat-q"><span class="chat-q-who">Maya asks</span>October's running balance for self-serve?</div>
+<div class="ans-box ans-stale">
+<div class="ans-head"><span class="tag-stale">v1.9.1 · stale</span><span class="num-big strike-bite">$418,920</span></div>
+<p><span class="strike-bite">Pending refunds ($14,260) stay included.</span></p>
+</div>
+<div class="monster-bite-row">
+<span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-hungry"/></svg></span>
+<div><strong>MONSTER ATE THE STALE RULE</strong><span>Flagged, owner approved, tested on Claude, GPT and Gemini.</span></div>
+</div>
+<div class="ans-box ans-fixed">
+<div class="ans-head"><span class="tag-fixed">v1.9.2 · signed fix</span><span class="num-big mark-hl">$404,660</span></div>
+<p>Pending refunds ($14,260) excluded when issued.</p>
+</div>
+</div>
+<div class="mock-foot"><span>Before: 3 teams, 3 answers</span><span>After: fixed</span></div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
 
-        <figure class="hero-fig">
-          <div class="mock-head">
-            <span class="px-label t-dim">Example</span>
-            <h2 class="mock-h">What happens when your AI gets a number wrong.</h2>
-          </div>
-          <div class="bite-wrap">
-            <div class="mock-frame bite-corner" aria-label="Example AI answer showing stale rule v1.9.1 with $418,920 struck out and replaced by signed fix v1.9.2 with $404,660">
-              <div class="mock-bar">
-                <div class="mock-bar-left">
-                  <span class="mock-dot" aria-hidden="true"></span>
-                  <span>ASSISTANT<span class="mock-skill"> · metric-definitions</span></span>
-                </div>
-                <span class="px-label t-monster">WRONG RULE CAUGHT</span>
-              </div>
-              <div class="mock-body">
-                <div class="chat-q">
-                  <span class="chat-q-who">Maya asks</span>
-                  What is October's running balance for self-serve?
-                </div>
-                <div class="ans-box ans-stale">
-                  <div class="ans-head">
-                    <span class="tag-stale">v1.9.1 · stale</span>
-                    <span class="num-big strike-bite">$418,920</span>
-                  </div>
-                  <p><span class="strike-bite">Pending refunds ($14,260) stay included until settled.</span></p>
-                </div>
-                <div class="monster-bite-row">
-                  <span class="m-tile m-tile-sm"><svg class="m-22" aria-hidden="true"><use href="#m-hungry"/></svg></span>
-                  <div>
-                    <strong>MONSTER ATE THE STALE RULE</strong>
-                    <span>Flagged in chat, approved by owner, tested on Claude, GPT and Gemini.</span>
-                  </div>
-                </div>
-                <div class="ans-box ans-fixed">
-                  <div class="ans-head">
-                    <span class="tag-fixed">v1.9.2 · signed fix</span>
-                    <span class="num-big mark-hl">$404,660</span>
-                  </div>
-                  <p>Pending refunds ($14,260) are excluded as soon as issued.</p>
-                </div>
-              </div>
-              <div class="mock-foot">
-                <span>Before: repeated to 38 people</span>
-                <span>After: fixed once for every model</span>
-              </div>
-            </div>
-          </div>
-          <figcaption class="fig-cap">Sample numbers.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+<section class="web-band web-band-surface web-band-compact" aria-labelledby="skill-h2">
+<div class="web-in">
+<div class="sk-layout">
+<div class="sk-head">
+<span class="px-label px-pill">New to skills?</span>
+<h2 id="skill-h2" class="sec-h2">A skill is what your AI knows about your company.</h2>
+<p class="sec-lead">Rules and examples your AI reads first. Keeping every team on the right, safe version is hard.</p>
+<details class="sm-more sk-more">
+<summary>Look inside a skill</summary>
+<figure class="sk-panel sk-doc" aria-label="Sample skill file: metric definitions">
+<div class="sk-doc-bar"><span class="sk-doc-name"><svg class="ic" aria-hidden="true"><use href="#ic-file"/></svg>metric-definitions<span class="t-dim">/SKILL.md</span></span><span class="px-label px-pill sk-sample">Sample</span></div>
+<div class="sk-doc-body">
+<ul class="sk-doc-meta" aria-label="Who owns it"><li><span>Owner</span>Finance</li><li><span>Version</span>1.9.2</li><li><span>Tested on</span>Claude, GPT, Gemini</li></ul>
+<p class="sk-doc-h">Rules</p>
+<ol class="sk-doc-rules"><li>Running balance = settled payments minus refunds issued.</li><li>A refund counts the day it is issued.</li><li>Leave out test and internal accounts.</li></ol>
+<p class="sk-doc-h">Example</p>
+<p class="sk-doc-ex"><span class="sk-doc-q">October running balance, self-serve?</span><span class="sk-doc-a">$404,660</span></p>
+</div>
+</figure>
+</details>
+</div>
+<figure class="sk-panel sk-cmp">
+<div class="sk-cmp-cap"><span class="px-label">Twenty teams later</span><span class="px-label px-pill sk-sample">Sample</span></div>
+<table class="sk-teams" aria-label="What three teams get when they ask the same question">
+<thead><tr><th scope="col"><span class="sr-only">Team</span></th><th scope="col" class="sk-col-bad"><span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-22"><use href="#m-sick"/></svg></span><span><span class="sk-hide-sm">Copied, </span>no owner</span></th><th scope="col" class="sk-col-good"><span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-22"><use href="#m-guarding"/></svg></span><span>Governed</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">Finance</th><td><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td><td class="sk-ok"><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td></tr>
+<tr><th scope="row">Sales</th><td><span class="sk-v sk-v-bad">v1.4</span><span class="sk-n"><span class="strike-bite">$418,920</span></span></td><td class="sk-ok"><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td></tr>
+<tr><th scope="row">Support</th><td><span class="sk-v sk-v-bad">v1.7, edited</span><span class="sk-n"><span class="strike-bite">$411,300</span></span></td><td class="sk-ok"><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td></tr>
+</tbody>
+</table>
+<figcaption class="sk-cap">One owner, one tested release.</figcaption>
+</figure>
+</div>
+</div>
+</section>
 
-  <!-- 1.5 WHAT'S A SKILL, AND WHY IT NEEDS AN OWNER. For readers new to skills (exec sponsors). Same skill and numbers as the hero mock. -->
-  <section class="web-band web-band-surface web-band-compact" aria-labelledby="skill-h2">
-    <div class="web-in">
-      <div class="sk-layout">
-        <div class="sk-head">
-          <span class="px-label px-pill">New to skills?</span>
-          <h2 id="skill-h2" class="sec-h2">A skill is what your AI knows about your company.</h2>
-          <p class="sec-lead">A short file of your definitions, rules and examples that your AI reads before it answers. Writing one is easy. Keeping every team on the right, safe version is not.</p>
-          <details class="sm-more sk-more">
-            <summary>Look inside a skill</summary>
-            <figure class="sk-panel sk-doc" aria-label="Sample skill file: metric definitions">
-              <div class="sk-doc-bar">
-                <span class="sk-doc-name"><svg class="ic" aria-hidden="true"><use href="#ic-file"/></svg>metric-definitions<span class="t-dim">/SKILL.md</span></span>
-                <span class="px-label px-pill sk-sample">Sample</span>
-              </div>
-              <div class="sk-doc-body">
-                <ul class="sk-doc-meta" aria-label="Who owns it">
-                  <li><span>Owner</span>Finance</li>
-                  <li><span>Version</span>1.9.2</li>
-                  <li><span>Tested on</span>Claude, GPT, Gemini</li>
-                </ul>
-                <p class="sk-doc-h">Rules</p>
-                <ol class="sk-doc-rules">
-                  <li>Running balance = settled payments minus refunds issued.</li>
-                  <li>A refund counts the day it is issued.</li>
-                  <li>Leave out test and internal accounts.</li>
-                </ol>
-                <p class="sk-doc-h">Example</p>
-                <p class="sk-doc-ex"><span class="sk-doc-q">October running balance, self-serve?</span><span class="sk-doc-a">$404,660</span></p>
-              </div>
-            </figure>
-          </details>
-        </div>
-
-        <figure class="sk-panel sk-cmp">
-          <div class="sk-cmp-cap"><span class="px-label">Twenty teams later</span><span class="px-label px-pill sk-sample">Sample</span></div>
-          <table class="sk-teams" aria-label="What three teams get when they ask the same question">
-            <thead>
-              <tr>
-                <th scope="col"><span class="sr-only">Team</span></th>
-                <th scope="col" class="sk-col-bad"><span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-22"><use href="#m-sick"/></svg></span><span><span class="sk-hide-sm">Copied, </span>no owner</span></th>
-                <th scope="col" class="sk-col-good"><span class="m-tile m-tile-xs" aria-hidden="true"><svg class="m-22"><use href="#m-guarding"/></svg></span><span>Governed</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Finance</th><td><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td><td class="sk-ok"><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td></tr>
-              <tr><th scope="row">Sales</th><td><span class="sk-v sk-v-bad">v1.4</span><span class="sk-n"><span class="strike-bite">$418,920</span></span></td><td class="sk-ok"><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td></tr>
-              <tr><th scope="row">Support</th><td><span class="sk-v sk-v-bad">v1.7, edited</span><span class="sk-n"><span class="strike-bite">$411,300</span></span></td><td class="sk-ok"><span class="sk-v">v1.9.2</span><span class="sk-n">$404,660</span></td></tr>
-            </tbody>
-          </table>
-          <figcaption class="sk-cap">Governed: one owner, one tested release for every team.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. THIS FIXES IT, AND I CAN PICTURE HOW -->
-  <section class="web-band web-band-alt" aria-labelledby="how-h2">
-    <div class="web-in">
-      <h2 id="how-h2" class="sec-h2">How a wrong answer gets eaten.</h2>
-
-      <div class="loop-wrap">
-        <ol class="loop-track">
-          <li class="loop-step">
-            <div class="loop-node-row">
-              <span class="m-tile m-tile-lg"><svg class="m-44" aria-hidden="true"><use href="#m-hungry"/></svg></span>
-              <span class="loop-rail" aria-hidden="true"></span>
-            </div>
-            <div class="loop-copy">
-              <span class="px-label">01 REPORT</span>
-              <h3>Flag it from chat.</h3>
-              <p>Personal data stripped.</p>
-            </div>
-          </li>
-          <li class="loop-step">
-            <div class="loop-node-row">
-              <span class="m-tile m-tile-lg"><svg class="m-44" aria-hidden="true"><use href="#m-chewing"/></svg></span>
-              <span class="loop-rail" aria-hidden="true"></span>
-            </div>
-            <div class="loop-copy">
-              <span class="px-label">02 APPROVE</span>
-              <h3>Owner approves.</h3>
-              <p>Adds a guard test.</p>
-            </div>
-          </li>
-          <li class="loop-step">
-            <div class="loop-node-row">
-              <span class="m-tile m-tile-lg-w"><svg class="m-44-g" aria-hidden="true"><use href="#m-guarding"/></svg></span>
-              <span class="loop-rail" aria-hidden="true"></span>
-            </div>
-            <div class="loop-copy">
-              <span class="px-label">03 TEST</span>
-              <h3>Tested on every model.</h3>
-              <p>Claude, GPT, Gemini, yours.</p>
-            </div>
-          </li>
-          <li class="loop-step">
-            <div class="loop-node-row">
-              <span class="m-tile m-tile-lg"><svg class="m-44" aria-hidden="true"><use href="#m-full"/></svg></span>
-            </div>
-            <div class="loop-copy">
-              <span class="px-label">04 SHIP</span>
-              <h3>Everyone gets the fix.</h3>
-              <p>Signed release and a receipt.</p>
-            </div>
-          </li>
-        </ol>
-        <div class="loop-return">
-          <span class="px-label loop-ret-tag">← Next wrong answer</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 2.5 WHERE WOULD WE START? Bridges the loop to the pilot. Tiles link to use-case detail pages. -->
-  <section class="web-band web-band-surface web-band-compact" aria-labelledby="uc-home-h2">
-    <div class="web-in">
-      <div class="uc-strip-head">
-        <h2 id="uc-home-h2" class="sec-h2">Where is your AI wrong?</h2>
-        <span class="px-label px-pill">Sample</span>
-      </div>
-      <div class="uc-strip-grid">
+<section class="web-band web-band-compact" aria-labelledby="uc-home-h2">
+<div class="web-in">
+<div class="uc-strip-head"><h2 id="uc-home-h2" class="sec-h2">Where is your AI wrong?</h2><span class="px-label px-pill">Sample</span></div>
+<div class="uc-strip-grid">
 {{UC_TILES}}
-      </div>
-      <div class="uc-strip-foot">
-        <p class="uc-strip-close">Each comes with a ready-made starter.</p>
-        <a class="uc-strip-exit" href="/use-cases/">All use cases →</a>
-      </div>
-    </div>
-  </section>
+</div>
+<div class="uc-strip-foot"><p class="uc-strip-close">Ready-made starters for your Skill Library.</p><a class="uc-strip-exit" href="/use-cases/">All use cases →</a></div>
+</div>
+</section>
 
-  <!-- 3. THE PILOT IS LOW-RISK AND PROVES IT -->
-  <section class="web-band" aria-labelledby="pilot-sec-h2">
+<section class="web-band web-band-alt" id="how" aria-labelledby="how-h2">
+<div class="web-in">
+<h2 id="how-h2" class="sec-h2">How a skill gets in, and stays right.</h2>
+<div class="lc-wrap">
+<div class="lc-phase"><span class="px-label">Gets in</span></div>
+<ol class="lc-in-track">
+<li class="lc-in-step"><div class="lc-in-h"><span class="px-label">01 ADD</span><h3>Pick a source.</h3></div><p>Starter, team, or vendor.</p></li>
+<li class="lc-in-step"><div class="lc-in-h"><span class="px-label">02 CHECK</span><h3>Nine checks.</h3></div><p>Plain label on every skill.</p></li>
+<li class="lc-in-step"><div class="lc-in-h"><span class="px-label">03 APPROVE</span><h3>Owner and IT sign off.</h3></div><p>Listed for your teams.</p></li>
+</ol>
+<div class="lc-bracket" aria-hidden="true"></div>
+<div class="lc-drop" aria-hidden="true"></div>
+<div class="lc-hub">
+<div class="lc-hub-top">
+<div class="lc-hub-main">
+<span class="m-tile m-tile-lg-w"><svg class="m-44-g" aria-hidden="true"><use href="#m-guarding"/></svg></span>
+<div><span class="px-label t-monster">SKILL LIBRARY</span><h3>One catalogue for every assistant.</h3></div>
+</div>
+<div class="lc-hub-links"><a class="it-link" href="/library/">Skill Library →</a><a class="it-link" href="/check/">Free check →</a></div>
+</div>
+<div class="fan-out" aria-label="One skill served with the same label to Claude, ChatGPT, Copilot, Gemini and coding agents">
+<div class="fan-skill"><strong>Customer support answers</strong><span class="lib-lab lib-safe">Safe to use</span></div>
+<span class="fan-rail" aria-hidden="true">→</span>
+<div class="fan-dest">
+<div class="lib-cat-pills"><span class="lib-cat-pill">Claude</span><span class="lib-cat-pill">ChatGPT</span><span class="lib-cat-pill">Copilot</span><span class="lib-cat-pill">Gemini</span><span class="lib-cat-pill">Coding agents</span></div>
+<span class="fan-cap">Same skill, same label.</span>
+</div>
+</div>
+</div>
+<div class="lc-drop" aria-hidden="true"></div>
+<div class="lc-stay">
+<div class="lc-phase"><span class="px-label">Stays right</span></div>
+<ol class="loop-track">
+<li class="loop-step">
+<div class="loop-node-row"><span class="m-tile m-tile-lg"><svg class="m-44" aria-hidden="true"><use href="#m-hungry"/></svg></span><span class="loop-rail" aria-hidden="true"></span></div>
+<div class="loop-copy"><span class="px-label">01 REPORT</span><h3>Flag from chat.</h3><p>Personal data stripped.</p></div>
+</li>
+<li class="loop-step">
+<div class="loop-node-row"><span class="m-tile m-tile-lg"><svg class="m-44" aria-hidden="true"><use href="#m-chewing"/></svg></span><span class="loop-rail" aria-hidden="true"></span></div>
+<div class="loop-copy"><span class="px-label">02 APPROVE</span><h3>Owner approves.</h3><p>Adds a guard test.</p></div>
+</li>
+<li class="loop-step">
+<div class="loop-node-row"><span class="m-tile m-tile-lg-w"><svg class="m-44-g" aria-hidden="true"><use href="#m-guarding"/></svg></span><span class="loop-rail" aria-hidden="true"></span></div>
+<div class="loop-copy"><span class="px-label">03 TEST</span><h3>Tested on your keys.</h3><p>Claude, GPT, Gemini. A model that fails keeps the last version it passed.</p></div>
+</li>
+<li class="loop-step">
+<div class="loop-node-row"><span class="m-tile m-tile-lg"><svg class="m-44" aria-hidden="true"><use href="#m-full"/></svg></span></div>
+<div class="loop-copy"><span class="px-label">04 SHIP</span><h3>Everyone gets it.</h3><p>Signed in your repo. It goes with you if you switch vendors.</p></div>
+</li>
+</ol>
+<div class="loop-return"><span class="px-label loop-ret-tag">← Next wrong answer</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="web-band" aria-labelledby="pilot-sec-h2">
     <div class="web-in">
       <div class="sec-head">
         <span class="px-label px-pill px-pill-monster">Free 60-day pilot</span>
         <h2 id="pilot-sec-h2" class="sec-h2">Sixty days to prove it. Then a clear price.</h2>
-        <p class="sec-lead">Your side: a sponsor, one owner per skill, 30 minutes a week.</p>
+        <p class="sec-lead">Sponsor, one owner per skill, 30 min/week.</p>
       </div>
 
       <div class="pilot-price">
@@ -254,11 +201,11 @@
         </div>
       </div>
 
-      <p class="pilot-price-note">No lock-in: criteria not met, walk away and keep everything. Licence ends, it keeps running as Community.</p>
+      <p class="pilot-price-note">Criteria not met, walk away and keep everything. Afterwards, it runs as Community.</p>
       </div>
 
       <details class="sm-more pilot-more">
-        <summary>See the 60-day plan and a sample pilot report</summary>
+        <summary>60-day plan and sample report</summary>
         <div class="pilot-split">
           <ol class="timeline" aria-label="60-day pilot timeline">
             <li class="tl-item">
@@ -348,31 +295,22 @@
     </div>
   </section>
 
-  <!-- 5. IT, SECURITY, PRIVACY AND HR WON'T BLOCK IT. The Skill Library is the security half of this answer. -->
-  <section class="web-band-ink" aria-labelledby="it-h2">
-    <div class="web-in it-lib">
-      <div>
-        <div class="it-brand-lock">
-          <svg class="m-36-g" aria-hidden="true"><use href="#m-guarding"/></svg>
-          <h2 id="it-h2" class="sec-h2">IT and security can say yes.</h2>
-        </div>
-        <ul class="it-list">
-          <li><h3>Runs inside your company</h3><p>Your laptops, repo or server. No new AI vendor.</p></li>
-          <li><h3>Nothing leaves</h3><p>No telemetry; licence checked offline.</p></li>
-          <li><h3>Every skill checked before it is used <span class="px-label it-new">New · Skill Library</span></h3><p>Nine checks and a plain label on every skill, in one catalogue for every assistant.</p></li>
-        </ul>
-        <div class="it-links">
-          <a class="it-link" href="/library/">Skill Library →</a>
-          <a class="it-link" href="/check/">Is this skill safe? Free check →</a>
-          <a class="it-link" href="/it-review/">IT review →</a>
-        </div>
-      </div>
-      {{LIB_CARD_SM}}
-    </div>
-  </section>
+<section class="web-band-ink" aria-labelledby="it-h2">
+<div class="web-in it-lib">
+<div>
+<div class="it-brand-lock"><svg class="m-36-g" aria-hidden="true"><use href="#m-guarding"/></svg><h2 id="it-h2" class="sec-h2">IT and security can say yes.</h2></div>
+<ul class="it-list">
+<li><h3>Runs inside your company</h3><p>Your laptops, repo or server.</p></li>
+<li><h3>Nothing leaves</h3><p>No telemetry; licence checked offline.</p></li>
+<li><h3>Checked before use</h3><p>Signed approvals and audit export.</p></li>
+</ul>
+<div class="it-links"><a class="it-link" href="/library/">How skills are checked →</a></div>
+</div>
+{{LIB_CARD_SM}}
+</div>
+</section>
 
-  <!-- 6. SIGNING UP IS EASY -->
-  <section class="web-band" id="start" aria-labelledby="home-form-h2">
+<section class="web-band" id="start" aria-labelledby="home-form-h2">
     <div class="web-in">
       <div class="form-split">
         <div>

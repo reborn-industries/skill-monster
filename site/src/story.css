@@ -1,0 +1,98 @@
+/* Loop 7 (design/library-story/): one story across the overview, use cases, starters and the Skill Library.
+   lc-* = the overview lifecycle (gets in → Library hub → stays right); fan-* = one skill served to every assistant;
+   lib-src-* / lib-cat-* = the Library's three sources; mur-* = the model upgrade report; st-lib-* = the starter page's Library strip. */
+.st-lib-link,.uc-lib-link,.lib-src-link{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:13px;font-weight:600;white-space:nowrap}
+.mur-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--term-bg);color:var(--term-text);border-bottom:2px solid var(--border-strong);font-family:var(--font-mono);font-size:12px}
+.mur-bar{flex-wrap:wrap;font-size:13px}
+.lib-check-more{margin-top:18px}
+.lc-in-step,.lib-src-item{background:var(--surface);border:2px solid var(--border-strong);border-radius:var(--r-sm);box-shadow:3px 3px 0 var(--hard-shadow)}
+.lc-wrap{margin-top:20px;display:flex;flex-direction:column}
+.lc-phase{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--text-2)}
+.lc-phase::after{content:"";flex:1;height:1.5px;background:var(--border)}
+.lc-in-track{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.lc-in-step{position:relative;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
+.lc-in-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.lc-in-step h3{font-family:var(--font-display);font-weight:800;font-size:17px;line-height:1.15}
+.lc-in-step p{font-size:14px;color:var(--text-2);line-height:1.4}
+.lc-in-step:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:18px;font-weight:600;color:var(--text)}
+.lc-bracket{width:calc(66.66% + 14px);height:12px;margin:0 auto;border:2px solid var(--border-strong);border-top:0;position:relative}
+.lc-bracket::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--border-strong)}
+.lc-drop{position:relative;width:2px;height:24px;background:var(--border-strong);margin:0 auto}
+.lc-drop::after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--border-strong)}
+.lc-hub,.lib-cat-node{background:var(--term-bg);color:var(--term-text);border:2px solid var(--border-strong);border-radius:var(--r-md);box-shadow:5px 5px 0 var(--hard-shadow-m);display:flex;flex-direction:column}
+.lc-hub{border-left:6px solid var(--monster);padding:18px 20px;gap:14px}
+.lc-hub-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+.lc-hub-main{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 320px}
+.lc-hub-main .m-tile{border-color:var(--monster);box-shadow:none}
+.lc-hub-main h3{font-family:var(--font-display);font-weight:800;font-size:clamp(19px,2.2vw,24px);line-height:1.15;color:var(--term-text);margin-top:2px}
+.lc-hub-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.fan-out{display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1.5px solid var(--term-border)}
+.fan-stack{flex-direction:column;align-items:flex-start;gap:8px;padding-top:10px}
+.fan-skill{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 11px;background:var(--term-bar);border:1.5px solid var(--term-border);border-radius:var(--r-sm);font-size:13.5px;color:var(--term-text);max-width:100%}
+.fan-skill .lib-lab{min-height:24px;padding:2px 7px;font-size:12px}
+.fan-rail{font-family:var(--font-mono);font-size:18px;font-weight:600;color:var(--monster);flex-shrink:0}
+.fan-dest{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fan-cap{font-family:var(--font-mono);font-size:12px;color:var(--term-dim)}
+.lc-stay{padding-top:4px}
+.lib-src-funnel{display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:24px;font-weight:600;color:var(--text)}
+.it-facts-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.uc-mini-arr{margin-left:auto}
+.st-lib-strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;margin-top:16px;padding:12px 16px;background:var(--paper-card);border:2px solid var(--border-strong);border-left:6px solid var(--monster);border-radius:var(--r-sm);box-shadow:3px 3px 0 var(--hard-shadow)}
+.st-lib-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
+.st-lib-facts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-family:var(--font-mono);font-size:13px;color:var(--text-2)}
+.uc-lib-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;padding:8px 14px;margin-bottom:14px;background:var(--monster-soft);border:2px solid var(--monster-border);border-radius:var(--r-sm);font-size:14px;color:var(--text)}
+.lib-cat-pill{display:inline-flex;align-items:center;padding:3px 8px;border:1.5px solid var(--monster-border);border-radius:var(--r-sm);background:var(--monster-dark);font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--monster)}
+.fill-chip{background:var(--monster-soft);border-color:var(--monster-border)}
+.fill-chip{display:inline-block;padding:1px 6px;border:1px solid var(--monster-border);border-radius:2px;font-family:var(--font-mono);font-size:12px;color:var(--text)}
+.mur-card{margin:0;border:2px solid var(--border-strong);border-radius:var(--r-sm);background:var(--paper-card);box-shadow:5px 5px 0 var(--hard-shadow);color:var(--text)}
+.lib-facts .lib-facts-stack{flex-direction:column;gap:5px}
+.lib-facts .lib-facts-stack dd{text-align:left}
+.lib-models{display:flex;flex-wrap:wrap;gap:5px 10px;font-family:var(--font-mono);font-size:12.5px}
+.lib-hold{color:var(--ink-fixed);background:#E8B14A;padding:1px 6px;border-radius:2px;border:1px solid var(--ink-fixed)}
+.lib-hold-note{margin:6px 0 0;font-size:12.5px;color:var(--text-2)}
+.lib-mock-tags{display:inline-flex;align-items:center;gap:8px}
+.lib-mock-cap{padding-left:0;margin-left:0}
+.lib-src-grid{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.12fr) 38px minmax(0,.88fr);align-items:center}
+.lib-src-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.lib-src-item{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.lib-src-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 200px}
+.lib-src-copy strong{font-family:var(--font-display);font-weight:800;font-size:17px;line-height:1.2}
+.lib-src-copy span{font-size:14px;color:var(--text-2);line-height:1.4}
+.lib-cat-node{border-top:6px solid var(--monster);padding:18px 20px;gap:8px}
+.lib-cat-node h3{font-family:var(--font-display);font-weight:800;font-size:21px;line-height:1.15;color:var(--term-text)}
+.lib-cat-pills{display:flex;flex-wrap:wrap;gap:6px}
+.mur-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:36px;align-items:center}
+.mur-card{overflow:hidden}
+.mur-sub,.mur-foot{padding:9px 14px;background:var(--surface-2);font-family:var(--font-mono);font-size:12px;color:var(--text-2)}
+.mur-sub{border-bottom:1.5px solid var(--border)}
+.mur-foot{border-top:1.5px solid var(--border)}
+.mur-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 14px}
+.mur-stat{padding:10px 12px;border-radius:var(--r-sm);display:flex;flex-direction:column;gap:2px}
+.mur-stat strong{font-family:var(--font-display);font-weight:800;font-size:21px;line-height:1.1}
+.mur-stat span{font-family:var(--font-mono);font-size:12px;line-height:1.35}
+.mur-stat-ok{background:var(--monster-soft);border:2px solid var(--monster-border);color:var(--text)}
+.mur-stat-ok strong{color:var(--ok)}
+.mur-stat-hold{background:var(--bite-bg);border:2px solid var(--bite-border);color:var(--bite-text)}
+.mur-list{list-style:none;margin:0;padding:0 14px;border-top:1.5px solid var(--border)}
+.mur-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+.mur-row:last-child{border-bottom:0}
+.mur-tag{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--bite-text)}
+@media (max-width:920px){.mur-layout,.lib-src-grid{grid-template-columns:minmax(0,1fr);gap:22px}.lib-src-grid{gap:10px}.lib-src-funnel{height:26px;transform:rotate(90deg)}}
+@media (max-width:760px){.fan-out{flex-direction:column;align-items:flex-start;gap:8px}.fan-out:not(.fan-stack) .fan-rail{transform:rotate(90deg);margin-left:8px}}
+@media (max-width:640px){.lc-bracket{display:none}.lc-in-track{grid-template-columns:1fr;gap:0;background:var(--surface);border:2px solid var(--border-strong);border-radius:var(--r-sm);box-shadow:3px 3px 0 var(--hard-shadow);overflow:hidden}.lc-in-step{border:0;border-radius:0;box-shadow:none;padding:9px 12px;background:transparent}.lc-in-step+.lc-in-step{border-top:1.5px solid var(--border)}.lc-in-step:not(:last-child)::after{display:none}.lc-drop{height:18px}.lc-hub{padding:14px 15px;gap:12px}.lc-hub-main{align-items:flex-start}}
+@media (max-width:520px){.lib-card-sm .lib-facts div:not(.lib-facts-stack){flex-direction:row}.lib-card-sm .lib-facts div:not(.lib-facts-stack) dd{text-align:right}}
+@media (max-width:480px){.mur-stats{grid-template-columns:1fr}}
+/* Overview hub at desktop widths: the rail stretches so the assistants line up under the hub links,
+   and "Same skill, same label." reads as the point, not a footnote. */
+@media (min-width:761px){.fan-out:not(.fan-stack) .fan-rail{flex:1;display:flex;align-items:center}
+.fan-out:not(.fan-stack) .fan-rail::before{content:"";flex:1;height:2px;background:var(--monster);margin-right:-3px}
+.fan-out:not(.fan-stack) .fan-dest{align-items:flex-end}}
+.fan-cap{font-family:var(--font-pixel);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--monster)}
+.lib-card .lib-facts div.lib-facts-stack{flex-direction:column;align-items:flex-start}
+/* Use-case ledger on phones: three lines per use case (title and starter link, wrong answer, owner · cost). */
+@media (max-width:980px){.uc-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.uc-row-wrong,.uc-row-meta{grid-column:1/-1}
+.uc-row-actions{grid-row:1;grid-column:2}
+.uc-row-meta{flex-direction:row;flex-wrap:wrap;gap:2px 0}
+.uc-owner::before,.uc-row-cost::before{content:none}
+.uc-owner::after{content:"·";color:var(--text-3);margin:0 .5em}}
